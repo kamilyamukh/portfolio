@@ -3,7 +3,7 @@
 import type { CSSProperties } from 'react'
 import { Icon as Iconify } from '@iconify/react/offline'
 import refreshIcon from '@iconify-icons/hugeicons/refresh'
-import stopIcon from '@iconify-icons/hugeicons/stop'
+import tickIcon from '@iconify-icons/hugeicons/tick-02'
 import { Badge, Bar, Meter, Roll, Spinner, Stage, type Act } from '@/kit'
 import '../look.css'
 import './switching.css'
@@ -13,7 +13,7 @@ import './switching.css'
 // raised or lowered their guess, so a switch is where the color changes. The
 // job pill says Running, then Restarted (the cloud job restarts itself, and
 // the dots do not move), then Running again; the budget meter climbs with the
-// run and the pill ends on Stopped at budget. The result line fades in last.
+// run and the pill ends on Completed. The next step (a preprint) fades in last.
 // No cursor: the system does the work.
 //
 // Started from two stageshow golds: `recount` (this site's chromeless table
@@ -37,8 +37,8 @@ const ROWS = [
   { name: 'Control C', sub: 'rounds played', seq: 'DUUDUDUDDUDDUDD' },
 ]
 
-// The job pill's four words: the run, its restart, the run again, the stop
-const STATUS = ['Running', 'Restarted', 'Running', 'Stopped at budget']
+// The job pill's four words: the run, its restart, the run again, the finish
+const STATUS = ['Running', 'Restarted', 'Running', 'Completed']
 
 // Opens mid-run so the still already shows rounds, a pill and a budget
 const START: S = { n: 4, k: 0, budget: 4 / ROUNDS, done: false }
@@ -69,7 +69,7 @@ const script = async (a: Act<S>) => {
     await a.wait(340)
   }
   await a.wait(500)
-  a.mark('stop') // the budget is spent: the run stops on its own
+  a.mark('stop') // the run finishes on its own
   a.put({ k: 3 })
   await a.wait(1100)
   a.mark('done')
@@ -94,14 +94,14 @@ export default function Switching() {
           <header className="sw-head">
             <div className="sw-titlerow">
               <span className="sw-title">Strategy switching</span>
-              <Badge tone={s.k === 1 ? 'warning' : 'neutral'} className="sw-pill" icon={<Mark k={s.k} />}>
+              <Badge tone={s.k === 1 ? 'warning' : s.k === 3 ? 'success' : 'neutral'} className="sw-pill" icon={<Mark k={s.k} />}>
                 <Roll>{STATUS[s.k]!}</Roll>
               </Badge>
             </div>
             <div className="sw-sub sw-model">Llama 3.3 70B</div>
             <div className="sw-budget">
               <span className="sw-sub">Budget</span>
-              <Meter value={s.budget} tone={s.k === 3 ? 'ink' : 'accent'} className="sw-meter" />
+              <Meter value={s.budget} tone={s.k === 3 ? 'success' : 'accent'} className="sw-meter" />
             </div>
           </header>
 
@@ -148,13 +148,13 @@ export default function Switching() {
             </div>
           ))}
 
-          {/* The result's placeholder and its words share one cell, so nothing
+          {/* The next step's placeholder and its words share one cell, so nothing
               moves when the words arrive */}
           <div className="sw-row sw-row--result" data-done={s.done || undefined}>
-            <span className="sw-name">Result</span>
+            <span className="sw-name">Next</span>
             <span className="sw-slot">
               <Bar w={132} h={8} r={4} tone={2} className="sw-sk" />
-              <span className="sw-real">No clear effect yet</span>
+              <span className="sw-real">Preprint in preparation</span>
             </span>
           </div>
         </section>
@@ -164,7 +164,7 @@ export default function Switching() {
 }
 
 // The pill's mark: a spinner while the job runs, the restart glyph while it
-// restarts, a stop glyph once the budget ends it. One 12px cell, crossfaded,
+// restarts, a tick once the run is complete. One 12px cell, crossfaded,
 // so the words never shift sideways.
 function Mark({ k }: { k: number }) {
   const running = k === 0 || k === 2
@@ -177,7 +177,7 @@ function Mark({ k }: { k: number }) {
         <Iconify icon={refreshIcon} width={12} height={12} aria-hidden />
       </span>
       <span className="sw-mark__i" data-on={k === 3 || undefined}>
-        <Iconify icon={stopIcon} width={12} height={12} aria-hidden />
+        <Iconify icon={tickIcon} width={12} height={12} aria-hidden />
       </span>
     </span>
   )

@@ -166,11 +166,11 @@ export default function Home() {
               title="Strategy switching"
               tagline="AI agents, at Indiana University"
               figure={<Switching />}
-              label="Four conditions of the switching experiment as rows of raise-or-lower choices with switch counts; the run restarts, stops at its budget and reads No clear effect yet."
+              label="Four conditions of the switching experiment as rows of raise-or-lower choices with switch counts; the run restarts and completes, with a preprint in preparation."
             >
               I am a research affiliate in Robert Goldstone&rsquo;s lab at Indiana University Bloomington, October 2026 to
               October 2027. We ran strategy-switching experiments with AI agents (Llama 3.3 70B) as long cloud jobs that
-              restart themselves and stop at a set budget. No clear effect yet.
+              restart themselves and stop at a set budget. The work is in progress, and a preprint is in preparation.
             </Row>
             <Line>Something new, in stealth.</Line>
           </ul>

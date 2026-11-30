@@ -8,8 +8,8 @@ Beats (plays once, about 9.5 s, then holds):
 2. `rounds`: rounds 5 to 8 fill in, one every 340 ms, rows 70 ms apart; the switch counts roll; the meter follows.
 3. `restart`: the pill turns amber and rolls to "Restarted" (refresh glyph); nothing else moves for 1.5 s, because the saved dots stay where they were.
 4. `resume`: the pill rolls back to "Running"; rounds 9 to 15 fill in.
-5. `stop`: the meter is full and turns dark gray; the pill rolls to "Stopped at budget" (stop glyph).
-6. `done`: "No clear effect yet" arrives over the placeholder bar. This frame is the `poster`.
+5. `stop`: the meter is full and turns green; the pill rolls to "Completed" (tick).
+6. `done`: "Preprint in preparation" arrives over the placeholder bar (row "Next"); the pill reads Completed. This frame is the `poster`.
 
 ## What the figure says (and the source)
 
@@ -19,7 +19,7 @@ Source: `/Users/admin/Documents/GitHub/prof-work-goldstone-review/goldstone-swit
 - The task (Group Binary Search): in each round a player picks a number from 0 to 50 and is told whether the group's sum was too high or too low; 15 rounds a game. So the two "strategies" are raising or lowering the guess, and a switch is a reversal of direction (what line A counts). The dots show that, not an invented choice.
 - Condition names and glosses are the source's: standard (no added line), line A (own switches), line B (group flips), control C (rounds played).
 - The cloud jobs restart themselves and stop at a set spend cap (`RUN_FINAL.md`: watchdog restarts, cap ends the batch; only complete seed blocks count). That is the pill and the meter. No amount is shown.
-- Result words: "No clear effect yet". `RESULTS.md` reports null results for the preregistered contrasts, with no verdict stronger than that.
+- Next-step words: "Preprint in preparation" (owner, 1 Dec 2026). The figure states no result.
 
 ## Invented (read before publishing)
 
@@ -30,7 +30,7 @@ Source: `/Users/admin/Documents/GitHub/prof-work-goldstone-review/goldstone-swit
 5. The restart at round 8 (the real restarts were not tied to any round).
 6. The words "Budget", "Condition", "Switches", "Guess raised", "Guess lowered", "Result", "Raised", "Lowered", "N switches" are labels written for this figure. "Running" is the generic job word.
 7. Colors: blue for raised, gray for lowered, amber on the Restarted pill, dark gray on the stopped meter. No meaning from the study.
-8. The `Result` row reads "No clear effect yet" for the whole figure. It is the project's one-line status as given in the brief, not a statistic.
+8. The `Next` row reads "Preprint in preparation" (owner, 1 Dec 2026), and the pill ends on "Completed" for this illustrated run. Neither is a statistic.
 
 ## Captured
 
@@ -57,7 +57,7 @@ No separate fresh-eye reviewer run (I worked alone, as asked). My own pass again
 ## Assumptions
 
 - A dot per round for one player stands for "the agents' round-by-round choices"; the brief's "two strategies" are raising and lowering the guess.
-- "Stopped at budget" is the right word for the run ending at its cap, as the brief allows.
+- "Completed" ends the illustrated run (owner, 1 Dec 2026).
 
 ## Unresolved
 
