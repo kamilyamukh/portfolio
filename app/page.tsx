@@ -6,6 +6,10 @@ import FabStory from "@/demos/fabstory";
 import Buddys from "@/demos/buddys";
 import Dss from "@/demos/dss";
 import Pilot from "@/demos/pilot";
+import Naming from "@/demos/naming";
+import Opera from "@/demos/opera";
+import Singing from "@/demos/singing";
+import Switching from "@/demos/switching";
 import arrowIcon from "@iconify-icons/hugeicons/arrow-up-right-01";
 import nowIcon from "@iconify-icons/hugeicons/work";
 import builtIcon from "@iconify-icons/hugeicons/hammer";
@@ -25,7 +29,6 @@ import cursorIcon from "@iconify-icons/hugeicons/cursor-pointer-01";
 
 const EMAIL = "mukhcamille@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/kamilya-mukh-124429330";
-const MILAN = "https://github.com/themilan1337";
 
 const LINK =
   "underline decoration-ink/25 decoration-1 underline-offset-[3px] transition-colors hover:decoration-ink";
@@ -100,6 +103,17 @@ export default function Home() {
           <ul className="mt-1">
             <Row
               cue
+              title="Naming game"
+              tagline="do AI agents agree on words the way people do, with Penn"
+              figure={<Naming />}
+              label="Twenty-four players on a ring trade made-up names round by round until all say ROKA; one player&rsquo;s memory fills past the 8-of-12 threshold."
+            >
+              With Charles Yang at the University of Pennsylvania, I test whether groups of AI agents settle on a shared
+              name the way people do in his naming game, next to the threshold rule from his paper in <em>PNAS</em>. We
+              wrote the simulator and ran it on rented GPUs and cloud AI; groups of 24 Qwen 14B agents agreed on a name in
+              29 of 30 games, in 14.4 rounds on average. A joint preprint is in preparation.
+            </Row>
+            <Row
               title="Kazakh DSS"
               tagline="a grammar measure for children, with Carnegie Mellon"
               logo={<Logo file="cmu" alt="Carnegie Mellon University" h={13} />}
@@ -107,20 +121,56 @@ export default function Home() {
               label="Two child utterances in the CHILDES style, each with its verb found, glossed and tagged as a main verb."
             >
               A Kazakh version of Developmental Sentence Scoring, a measure of children&rsquo;s grammar from language
-              samples, with Brian MacWhinney at Carnegie Mellon. We start with verbs in the Balausa Kazakh corpus in{" "}
-              <A href="https://childes.talkbank.org/">CHILDES</A>. I handle the Kazakh side and draft the rules.
+              samples, with Brian MacWhinney at Carnegie Mellon, on the Balausa Kazakh corpus in{" "}
+              <A href="https://childes.talkbank.org/">CHILDES</A>. I wrote the Kazakh grammar rules: 16 verb rules that
+              score 813 verbs from 8 children, and our scorer agrees with CLAN&rsquo;s own program on 744 of 745
+              utterances. I also hand-checked 300 words from an automatic Kazakh tagger to show where it fails.
             </Row>
             <Row
-              title="Minneapolis elections"
-              tagline="ranked-choice ballots as open data, with Stanford"
+              title="AI opera guide"
+              tagline="a study of curiosity, with Stanford"
+              logo={<Logo file="stanford" alt="Stanford University" h={14} />}
+              figure={<Opera />}
+              label="An Aida clip beside a chat with the AI opera guide: a question, the answer, the turn logged, then a curiosity rating from 1 to 7."
+            >
+              With Daniel Rubin at Stanford&rsquo;s AI in Performing Arts Lab, I am designing an online study of whether
+              an AI opera guide makes people who never go to the opera curious about it: 7 openly licensed clips, a
+              13-question music background survey, random group assignment and a log of every chat turn, covered by 73
+              tests.
+            </Row>
+            <Row
+              title="Singing to children"
+              tagline="how often parents sing, with Harvard"
+              figure={<Singing />}
+              label="Caregiver lines of a CHILDES transcript with their singing codes marked; 23 of 24 corpora light up and the count rolls to 6,918 of 2,235,176."
+            >
+              For Meredith Rowe at the Harvard Graduate School of Education, I counted singing in what caregivers say to
+              young children across 24 <A href="https://childes.talkbank.org/">CHILDES</A> corpora: 23 of them mark
+              singing, and 6,918 of 2,235,176 caregiver lines are sung.
+            </Row>
+            <Row
+              title="Ranked-choice elections"
+              tagline="ballots as open data, with Stanford"
               logo={<Logo file="stanford" alt="Stanford University" h={14} />}
               figure={<Recount />}
               label="A table of the 22 Minneapolis 2021 ranked-choice contests: each recount lines up with the certified result."
             >
-              Minneapolis ranked-choice elections as open data for the{" "}
-              <A href="https://itemresponsewarehouse.org/">Item Response Warehouse</A> at Stanford, with{" "}
-              <A href={MILAN}>@themilan1337</A>. The 2017 and 2021 elections are merged and four more are in review. For
-              2021 we recounted all 22 contests from our tables, and the recount matched the certified results exactly.
+              Ranked-choice elections as open data for the{" "}
+              <A href="https://itemresponsewarehouse.org/">Item Response Warehouse</A> at Stanford, co-led with Ben
+              Domingue. We rebuilt 151 contests ballot by ballot, 88 in Minneapolis (2009 to 2023) and 63 in Alaska, with
+              20+ contributions merged. Two independent recounts match the certified result exactly in 85 of 88
+              Minneapolis contests, and I wrote the counting rules that took the archive&rsquo;s documented tables from
+              515 to 942.
+            </Row>
+            <Row
+              title="Strategy switching"
+              tagline="AI agents, at Indiana University"
+              figure={<Switching />}
+              label="Four conditions of the switching experiment as rows of raise-or-lower choices with switch counts; the run restarts, stops at its budget and reads No clear effect yet."
+            >
+              I am a research affiliate in Robert Goldstone&rsquo;s lab at Indiana University Bloomington, October 2026 to
+              October 2027. We ran strategy-switching experiments with AI agents (Llama 3.3 70B) as long cloud jobs that
+              restart themselves and stop at a set budget. No clear effect yet.
             </Row>
             <Line>Something new, in stealth.</Line>
           </ul>
@@ -138,9 +188,9 @@ export default function Home() {
                 <Name>Reko</Name>
               </A>{" "}
               reads bank statements and invoices in any format, matches each payment to the document behind it and
-              files Kazakhstan&rsquo;s e-invoices in one click. I was CEO and <A href={MILAN}>@themilan1337</A> was CTO.
-              It won 1st place and the $10,000 grand prize at the AlemPlus AI Hackathon 2026 against 100+ teams, signed
-              its first paying client right after and was later acquired by lig.ai.
+              files Kazakhstan&rsquo;s e-invoices in one click. I was CEO. It won the $10,000 Grand Prize (1st place) at
+              the AlemPlus AI Hackathon 2026 against 100+ teams, signed its first paying client right after and was
+              later acquired by lig.ai.
             </Row>
             <Row
               title="NeuHarmony"
@@ -149,17 +199,20 @@ export default function Home() {
               label="NeuHarmony: a short melody written as colored notes, played on a piano whose keys carry the same colors."
             >
               <Name>NeuHarmony</Name> gives autistic children music-based development plans, built on a color-coded
-              piano method I designed. We partnered with centers for children with disabilities, it won the Technovation
-              EmpowerED Excellence Award, and I talked about it at TEDxAlmaty.
+              piano method I designed. We partnered with centers for children with disabilities, it won Technovation&rsquo;s
+              EmpowerED International Excellence Award ($1,500) as the top team out of 3,200+ globally, and I talked
+              about it at TEDxAlmaty.
             </Row>
             <Row
               title="FabStory AI"
-              tagline="3D face analysis for medtech"
+              tagline="3D GenAI for medtech, in NVIDIA Inception and Google for Startups"
               figure={<FabStory />}
               label="A face drawn as a mesh of landmark points, scanned, with a symmetry axis, proportion lines and a readout."
             >
-              <Name>FabStory AI</Name> does 3D face analysis for medtech. I led product for a team of seven, and we were
-              regional finalists of TechCrunch Road to Battlefield, Central Eurasia.
+              <Name>FabStory AI</Name> is a 3D GenAI medtech startup selected for NVIDIA Inception and Google for
+              Startups. As a co-founder I built its AI face analysis tool, which earned $3,000 in revenue and had 500+
+              scans validated with medical experts. We were regional finalists (top 6 of 164+) at TechCrunch Road to
+              Battlefield, Central Asia.
             </Row>
             <Row
               title="Buddy&rsquo;s Music Club"
@@ -181,9 +234,10 @@ export default function Home() {
               figure={<Pilot />}
               label="A page from the journal Curieux and a study card reading Pilot, n = 5, with five participant marks appearing."
             >
-              My color-coded piano method, tested in a pilot with five children and published in <em>Curieux</em>. I
-              built it for autistic kids, but it worked best for kids with motor-coordination difficulties. It
-              didn&rsquo;t carry over to other autistic kids with a similar profile.
+              As lead researcher, with Columbia University, I tested my color-coded piano method in a pilot with five
+              children and published the paper in <em>Curieux</em>: the role of music therapy in improving the fine motor
+              skills of neurodivergent children. I built it for autistic kids, but it worked best for kids with
+              motor-coordination difficulties. It didn&rsquo;t carry over to other autistic kids with a similar profile.
             </Row>
             <Line>John Locke Institute Essay Competition, Psychology 2025: Highly Commended.</Line>
           </ul>
@@ -191,10 +245,17 @@ export default function Home() {
 
         <Section id="also" title="Also" icon={alsoIcon}>
           <ul className="mt-1">
-            <Row title="Work and skills" tagline="KazMunayGas, Command Center, Investly Hub, 13+ years of piano">
+            <Row title="Investly Hub" tagline="a startup hub built by high schoolers, bringing girls into tech">
               <p>
-                AI engineering intern at KazMunayGas, growth at Command Center, partnerships at Investly Hub (a student
-                startup hub in 8 cities), and an accessibility roadmap for the Almaty Museum of Arts. 13+ years of piano
+                As CGO of Investly Hub, Central Asia&rsquo;s first student-led venture hub, I built its growth
+                infrastructure, raised $113,000 in cash and secured $2.5M in Google Cloud credits for student-led
+                startups. My part of it is getting more girls into STEM and tech: a hub made by high schoolers, for the
+                next ones.
+              </p>
+            </Row>
+            <Row title="Work and skills" tagline="Command Center, 13+ years of piano">
+              <p>
+                Growth at Command Center and an accessibility roadmap for the Almaty Museum of Arts. 13+ years of piano
                 and 15+ of my own pieces.
               </p>
               <p className="mt-3 text-muted">Python · R · statistics · study design · literature reviews</p>

@@ -1,0 +1,231 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. Neutral inks only; the page's
+   "done" green marks a singing code and its tag. */
+.sg {
+  & .ss-stage {
+    --sg-row: 40px;
+    --sg-ease: cubic-bezier(0.45, 0, 0.1, 1);
+    --sg-scroll: cubic-bezier(0.35, 0, 0.65, 1);
+    /* Transcripts are code-like text: the one place for a monospace face */
+    --sg-mono: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace;
+  }
+
+  /* One surface, inset a gutter at the top and sides, running off the bottom:
+     it ends flush on the stage's foot, so the list's fade is the only edge. */
+  .sg-card {
+    position: absolute;
+    top: var(--gutter);
+    right: var(--gutter);
+    left: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - var(--gutter));
+    padding: 22px 24px 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .sg-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sg-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .sg-sub {
+    margin-top: 2px;
+    color: var(--ss-text);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .sg-stat { flex: none; text-align: right; }
+
+  /* The count and its total are a pair held apart by a fixed gap */
+  .sg-tally {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Room for four digits and a comma, so the digits grow leftwards */
+  .sg-count {
+    display: inline-flex;
+    justify-content: flex-end;
+    min-width: 3.1em;
+  }
+
+  /* The kit's digit windows and its comma sit on different baselines, so the
+     figure would drop a few px when the comma arrives: top-align them */
+  .ss-count { align-items: flex-start; }
+  .ss-count__char { line-height: 1; }
+
+  /* A column the figure grows into fades in, so a longer number never pops */
+  .ss-count__digit,
+  .ss-count__char { animation: sg-in 0.5s ease both; }
+
+  .sg-n { display: inline-flex; justify-content: flex-end; min-width: 2ch; }
+
+  .sg-of {
+    color: var(--ss-text-faint);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* Which corpora mark singing: one cell each, in the results file's order */
+  .sg-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 14px 0 12px;
+  }
+
+  .sg-strip .sg-sub { display: flex; align-items: baseline; gap: 4px; margin-top: 0; }
+
+  .sg-cells {
+    display: flex;
+    flex: none;
+    gap: 4px;
+  }
+
+  .sg-cell {
+    width: 8px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--ss-ink-2);
+    transition: background-color 0.35s ease;
+  }
+
+  .sg-cell[data-on] {
+    background: var(--ss-success);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+
+  /* The transcript's viewport: a short mask softens the line cut under the
+     header; the foot fades where the next lines come in */
+  .sg-list {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--ss-line);
+    mask-image: linear-gradient(to bottom, transparent, #000 10px, #000 calc(100% - 44px), transparent);
+  }
+
+  .sg-track {
+    will-change: transform;
+    transform: translateY(calc(var(--sg-shift) * var(--sg-row) * -1));
+    transition: transform 3.6s var(--sg-scroll);
+  }
+
+  .sg-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    height: var(--sg-row);
+    border-top: 1px solid var(--ss-line-faint);
+  }
+
+  .sg-row:first-child { border-top: 0; }
+
+  .sg-who,
+  .sg-said {
+    font-family: var(--sg-mono);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .sg-who { color: var(--ss-text-faint); }
+
+  /* A singing code found: a green wash sweeps across it, then it settles to
+     the page's "done" ink with an underline, held at the code's own width */
+  .sg-code {
+    position: relative;
+    isolation: isolate;
+    margin: 0 -3px;
+    padding: 2px 3px;
+    border-radius: 4px;
+    box-shadow: inset 0 -1.5px 0 transparent;
+    transition: color 0.4s ease 0.3s, box-shadow 0.5s ease 0.3s;
+  }
+
+  .sg-code::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--ss-success-soft);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s var(--sg-ease);
+  }
+
+  .sg-code[data-found] {
+    color: var(--ss-success-text);
+    box-shadow: inset 0 -1.5px 0 var(--ss-success);
+  }
+
+  .sg-code[data-found]::before { clip-path: inset(0); }
+
+  .sg-tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    color: var(--ss-success-text);
+    opacity: 0;
+    transform: translateY(4px);
+    will-change: transform;
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .sg-tag[data-on] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.45s;
+  }
+
+  /* Phone: the same card at the column's width. The count sits right on its
+     own row beside its caption, and the tag stays. The card
+     ends flush at the stage's foot. */
+  & .ss-stage[data-layout='compact'] {
+    --sg-row: 38px;
+  }
+  & .ss-stage[data-layout='compact'] .sg-card { padding: 18px 16px 0; }
+  & .ss-stage[data-layout='compact'] .sg-head { flex-direction: column; gap: 12px; }
+  & .ss-stage[data-layout='compact'] .sg-stat { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; width: 100%; text-align: left; }
+  & .ss-stage[data-layout='compact'] .sg-tally { display: contents; }
+  & .ss-stage[data-layout='compact'] .sg-count { grid-column: 2; grid-row: 1 / span 2; }
+  & .ss-stage[data-layout='compact'] .sg-of { grid-column: 1; grid-row: 1; align-self: end; }
+  & .ss-stage[data-layout='compact'] .sg-stat .sg-sub { grid-column: 1; grid-row: 2; margin-top: 2px; white-space: normal; }
+  & .ss-stage[data-layout='compact'] .sg-strip { flex-direction: column; align-items: stretch; gap: 8px; margin: 12px 0 14px; }
+  & .ss-stage[data-layout='compact'] .sg-cells { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+  & .ss-stage[data-layout='compact'] .sg-cell { width: auto; }
+  & .ss-stage[data-layout='compact'] .sg-row { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; }
+  & .ss-stage[data-layout='compact'] .sg-who,
+  & .ss-stage[data-layout='compact'] .sg-said { font-size: 12px; }
+  & .ss-stage[data-layout='compact'] .sg-tag { top: 1px; height: 36px; }
+}
+
+@keyframes sg-in {
+  from { opacity: 0; }
+}

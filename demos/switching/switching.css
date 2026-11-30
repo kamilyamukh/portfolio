@@ -1,0 +1,258 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. A quiet run view: neutral inks,
+   the kit's blue for "raised" against a mid gray for "lowered", and amber
+   only on the Restarted pill. */
+.sw {
+  /* One surface, inset a gutter at the top and sides, running off the bottom
+     just under its last row */
+  .sw-card {
+    position: absolute;
+    top: var(--gutter);
+    right: var(--gutter);
+    left: var(--gutter);
+    min-height: 460px;
+    padding: 22px 24px 0;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+    --sw-raised: var(--ss-accent);
+    --sw-lowered: #b4b4b9;
+  }
+
+  /* Title and pill on one line, the model under them, the budget at the far
+     end; on a phone the budget drops to a line of its own */
+  .sw-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title budget' 'model budget';
+    align-items: center;
+    column-gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .sw-titlerow {
+    grid-area: title;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 22px;
+  }
+
+  .sw-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .sw-sub {
+    color: var(--ss-text);
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .sw-model {
+    grid-area: model;
+    margin-top: 2px;
+  }
+
+  .sw-budget {
+    grid-area: budget;
+    display: grid;
+    gap: 7px;
+    width: 148px;
+  }
+
+  .sw-meter {
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  /* A flat fill, not the kit's gradient; the stop turns it to a dark gray */
+  .sw-meter .ss-meter__fill { background: var(--ss-accent); }
+  .sw-meter[data-tone='ink'] .ss-meter__fill::after { background-color: #55555a; }
+
+  /* The job pill, a hair larger than the kit's 11px so it reads at 0.88 */
+  .sw-pill {
+    flex: none;
+    height: 22px;
+    padding: 0 9px 0 8px;
+    font-size: 12px;
+  }
+
+  .sw-mark {
+    position: relative;
+    flex: none;
+    width: 12px;
+    height: 12px;
+  }
+
+  .sw-mark__i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .sw-mark__i[data-on] { opacity: 1; }
+
+  /* One template for every row: a label, fifteen rounds, a count */
+  .sw-row {
+    display: grid;
+    grid-template-columns: 138px minmax(0, 1fr) 62px;
+    align-items: center;
+    gap: 16px;
+    height: 50px;
+    border-top: 1px solid var(--ss-line-faint);
+    font-size: 13px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .sw-row--head {
+    height: 30px;
+    border-top: 0;
+    border-bottom: 1px solid var(--ss-line);
+    color: var(--ss-text);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .sw-label {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .sw-name {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sw-row--head .sw-name { font-weight: 500; }
+
+  /* The first key sits over the first round's dot */
+  .sw-legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-left: 6px;
+  }
+
+  .sw-key {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Wide-only and phone-only text */
+  .sw-c { display: none; }
+
+  .sw-num {
+    justify-self: end;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sw-row:not(.sw-row--head):not(.sw-row--result) .sw-num {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Fifteen equal tracks, one per round */
+  .sw-dots {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    justify-items: center;
+    align-items: center;
+  }
+
+  /* A round not played yet is a small quiet dot; played, it fills and takes
+     its color. Rows follow each other by their own delay. */
+  .sw-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ss-ink-3);
+    scale: 0.5;
+    transition: scale 0.35s cubic-bezier(0.25, 0.8, 0.25, 1) var(--d, 0ms), background-color 0.3s ease var(--d, 0ms);
+  }
+
+  .sw-dot[data-on] { scale: 1; }
+  .sw-dot[data-on][data-d='U'] { background: var(--sw-raised); }
+  .sw-dot[data-on][data-d='D'] { background: var(--sw-lowered); }
+
+  .sw-dot--key {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    scale: 1;
+  }
+
+  /* The result row closes the table: its words arrive over their placeholder
+     in one cell, with the first of the room that runs under the crop */
+  .sw-row--result {
+    height: 60px;
+    font-size: 13px;
+  }
+
+  .sw-row--result .sw-name { color: var(--ss-text); font-weight: 500; }
+
+  .sw-slot {
+    grid-column: 2 / 4;
+    display: grid;
+    align-items: center;
+  }
+
+  .sw-slot > * { grid-area: 1 / 1; }
+
+  .sw-sk {
+    transition: opacity 0.3s ease;
+  }
+
+  .sw-real {
+    opacity: 0;
+    transform: translateY(4px);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    will-change: transform;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .sw-row--result[data-done] .sw-sk { opacity: 0; }
+  .sw-row--result[data-done] .sw-real { opacity: 1; transform: none; }
+
+  /* On a phone: the same table at the column's width. The budget takes its
+     own line under the title, the round dots shrink, short labels. */
+  & .ss-stage[data-layout='compact'] .sw-card { padding: 18px 16px 0; }
+  & .ss-stage[data-layout='compact'] .sw-head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'model' 'budget';
+    row-gap: 0;
+    margin-bottom: 10px;
+  }
+  & .ss-stage[data-layout='compact'] .sw-budget {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    margin-top: 12px;
+  }
+  & .ss-stage[data-layout='compact'] .sw-row { grid-template-columns: 70px minmax(0, 1fr); gap: 6px; height: 46px; }
+  & .ss-stage[data-layout='compact'] .sw-row--head { height: 30px; }
+  & .ss-stage[data-layout='compact'] .sw-row--result { height: 56px; }
+  & .ss-stage[data-layout='compact'] .sw-slot { grid-column: 2; }
+  & .ss-stage[data-layout='compact'] .sw-legend { gap: 14px; padding-left: 3px; }
+  & .ss-stage[data-layout='compact'] .sw-label .sw-sub { font-variant-numeric: tabular-nums; }
+  & .ss-stage[data-layout='compact'] .sw-w { display: none; }
+  & .ss-stage[data-layout='compact'] .sw-c { display: inline; }
+  & .ss-stage[data-layout='compact'] .sw-dot { width: 8px; height: 8px; }
+  & .ss-stage[data-layout='compact'] .sw-dot--key { width: 8px; height: 8px; }
+  & .ss-stage[data-layout='compact'] .sw-real { font-size: 18px; }
+}

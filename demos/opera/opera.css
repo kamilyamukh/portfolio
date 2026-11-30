@@ -1,0 +1,289 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. Neutral inks, one warm dark for
+   the clip, and the page's "done" green on the logged mark. */
+.op {
+  /* One surface, inset a gutter at the top and sides, running off the bottom:
+     the clip on a dark pane, the guide beside it */
+  .op-card {
+    position: absolute;
+    top: var(--gutter);
+    right: var(--gutter);
+    left: var(--gutter);
+    height: 420px;
+    display: grid;
+    grid-template-columns: 262px minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  /* The clip pane: a warm dark with a soft light from above, the frame and
+     its title centred in it */
+  .op-clip {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 40px;
+    background: radial-gradient(120% 70% at 50% 28%, #2f2822 0%, #1a1613 62%, #14110f 100%);
+  }
+
+  .op-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background:
+      radial-gradient(70% 90% at 50% 8%, rgb(255 226 178 / 0.2), transparent 70%),
+      linear-gradient(180deg, #3a3029, #211b17);
+  }
+
+  .op-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.16);
+    color: #fff;
+    translate: -50% -56%;
+  }
+
+  /* The icon's triangle sits a sixth of its width toward the point */
+  .op-play svg { translate: 1px 0; }
+
+  .op-scrub {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    left: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .op-scrub i {
+    display: block;
+    width: 38%;
+    height: 100%;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.85);
+  }
+
+  .op-meta { margin-top: 14px; padding: 0 14px; }
+
+  .op-title {
+    color: #f6f2ec;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .op-piece {
+    margin-top: 2px;
+    color: rgb(246 242 236 / 0.62);
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .op-chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--ss-surface);
+    padding: 18px 18px 58px;
+  }
+
+  /* The thread grows from the top; the composer stays at the foot */
+  .op-thread {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .op-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ss-text-faint);
+    font-size: 12.5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .op-empty[data-on] { opacity: 1; }
+
+  /* Every block carries its own gap, inside its Collapse, so a closed one
+     leaves no space behind */
+  .op-blk { padding-bottom: 12px; }
+  .op-blk--q { display: flex; justify-content: flex-end; }
+
+  .op-q {
+    max-width: 82%;
+    padding: 7px 13px;
+    border-radius: 15px;
+    background: var(--ss-ink-1);
+    color: var(--ss-text-strong);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .op-thinking {
+    color: var(--ss-text);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .op-who {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: var(--ss-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  .op-who svg { color: var(--ss-icon); }
+
+  .op-stream {
+    color: var(--ss-text-strong);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* The mark lands first; its words follow a beat later */
+  .op-log {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ss-success-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  .op-log span {
+    opacity: 0;
+    translate: -4px 0;
+    will-change: transform;
+    transition: opacity 0.3s ease, translate 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .op-log[data-on] span {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.12s;
+  }
+
+  /* The survey item, unanswered: a band across the column's foot, above the
+     composer, running to both of the column's edges */
+  .op-rate {
+    margin: 0 -18px 12px;
+    padding: 13px 18px 12px;
+    background: var(--ss-ink-1);
+    box-shadow: inset 0 1px 0 var(--ss-line);
+  }
+
+  .op-item {
+    color: var(--ss-text-strong);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 17px;
+  }
+
+  .op-scale {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .op-pt {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--ss-surface);
+    box-shadow: inset 0 0 0 1px var(--ss-ink-4);
+    color: var(--ss-text);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    translate: 0 5px;
+    will-change: transform;
+    transition: opacity 0.3s ease, translate 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+
+  .op-rate[data-on] .op-pt {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .op-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 7px;
+    color: var(--ss-text);
+    font-size: 11.5px;
+    line-height: 14px;
+  }
+
+  .op-composer { flex: none; }
+
+  .op-composer .ss-field__box {
+    height: 36px;
+    padding: 0 6px 0 16px;
+  }
+
+  .op-send {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ss-ink-3);
+    color: var(--ss-text-faint);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .op-send[data-on] {
+    background: var(--ss-text-strong);
+    color: #fff;
+  }
+
+  /* On a phone: the clip on top, the guide under it, the same card. The card
+     runs past the stage's foot; the composer keeps a gutter above the edge */
+  & .ss-stage[data-layout='compact'] .op-card {
+    height: 540px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  /* The frame bleeds off the card's top, left and bottom edges */
+  & .ss-stage[data-layout='compact'] .op-clip {
+    display: grid;
+    grid-template-columns: 164px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+    min-height: 104px;
+    padding: 0;
+  }
+
+  & .ss-stage[data-layout='compact'] .op-frame { aspect-ratio: auto; }
+  & .ss-stage[data-layout='compact'] .op-play { width: 30px; height: 30px; }
+  & .ss-stage[data-layout='compact'] .op-meta { align-self: center; margin-top: 0; padding: 0 16px 0 0; }
+  & .ss-stage[data-layout='compact'] .op-chat { padding: 16px 16px 52px; }
+  & .ss-stage[data-layout='compact'] .op-composer .ss-field__box { padding: 0 8px 0 16px; }
+  & .ss-stage[data-layout='compact'] .op-send { width: 20px; height: 20px; }
+  & .ss-stage[data-layout='compact'] .op-rate { margin: 0 -16px 12px; padding: 13px 16px 12px; }
+}

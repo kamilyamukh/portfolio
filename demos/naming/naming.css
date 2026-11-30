@@ -1,0 +1,304 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. Neutral inks, and four name colors
+   that are only labels: they mean nothing beyond "this name". The page's
+   "done" green marks the agreed state. */
+.ng {
+  & .ss-stage {
+    --ng-0: #2f62d6;
+    --ng-1: #c85f10;
+    --ng-2: #c93b64;
+    --ng-3: #7457c9;
+    --ng-ease: cubic-bezier(0.45, 0, 0.1, 1);
+    --ng-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* One memory slot: a cell and the gap after it */
+    --ng-cell: 16px;
+    --ng-step: 20px;
+  }
+
+  /* One surface, inset a gutter at the top and sides, running off the foot */
+  .ng-card {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 470px;
+    min-height: 460px;
+    padding: 22px 24px 0;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .ng-head { position: relative; }
+
+  .ng-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .ng-sub {
+    margin-top: 2px;
+    color: var(--ss-text);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  /* The agreed pill sits left of the counter, so the counter never moves */
+  .ng-stat {
+    position: absolute;
+    top: -2px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ng-agreed {
+    opacity: 0;
+    transform: translateY(4px);
+    will-change: transform;
+    transition: opacity 0.5s ease, transform 0.7s var(--ng-arrive);
+  }
+
+  .ng-agreed[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ng-round {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 76px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A two-digit slot, so 9 to 10 never moves the word beside it */
+  .ng-round .ss-count {
+    min-width: 2ch;
+    justify-content: flex-end;
+  }
+
+  .ng-round > span:first-child {
+    color: var(--ss-text);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* The ring on the left, the names in a column beside it */
+  .ng-body {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    column-gap: 30px;
+    margin-top: 16px;
+  }
+
+  .ng-ring { grid-area: 1 / 1; }
+  .ng-legend { grid-area: 1 / 2; align-self: start; margin-top: 14px; }
+
+  /* The four names, each with how many players say it this round */
+  .ng-legend {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ng-key {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    font-size: 13px;
+    transition: opacity 0.5s ease;
+  }
+
+  .ng-key > i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ng-0);
+  }
+
+  .ng-key[data-n='1'] > i { background: var(--ng-1); }
+  .ng-key[data-n='2'] > i { background: var(--ng-2); }
+  .ng-key[data-n='3'] > i { background: var(--ng-3); }
+
+  .ng-name {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .ng-count {
+    min-width: 2ch;
+    margin-left: auto;
+    color: var(--ss-text);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A name nobody says any more steps back */
+  .ng-key[data-zero] { opacity: 0.45; }
+
+  /* The players */
+  .ng-ring {
+    position: relative;
+    flex: none;
+  }
+
+  .ng-mesh {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .ng-mesh line {
+    stroke-width: 1.5;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .ng-mesh[data-on] line {
+    opacity: 0.5;
+    transition-duration: 0.3s;
+  }
+
+  .ng-node {
+    position: absolute;
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    border-radius: 50%;
+    background: var(--ng-0);
+    transition: background-color 0.35s ease;
+  }
+
+  .ng-node[data-n='1'] { background: var(--ng-1); }
+  .ng-node[data-n='2'] { background: var(--ng-2); }
+  .ng-node[data-n='3'] { background: var(--ng-3); }
+
+  /* The marked player: a ring a white gap away from the dot, like a selection */
+  .ng-node[data-focus]::after {
+    content: '';
+    position: absolute;
+    inset: -4.5px;
+    border: 1.5px solid var(--ss-text-strong);
+    border-radius: 50%;
+  }
+
+  /* The marked player's memory: a card straddling the hero's right edge, over
+     its empty margin, level with the player it belongs to */
+  .ng-mem {
+    position: absolute;
+    top: 250px;
+    left: 376px;
+    width: 264px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  .ng-mem__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  /* Twelve slots, the names grouped. A cell keeps its identity and slides to
+     its place in the group as the memory changes */
+  .ng-strip {
+    position: relative;
+    height: 32px;
+    margin: 14px 0 26px;
+  }
+
+  .ng-slot,
+  .ng-cell {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--ng-cell);
+    height: 32px;
+    border-radius: 4px;
+    translate: calc(var(--rank) * var(--ng-step)) 0;
+  }
+
+  .ng-slot { background: var(--ss-ink-2); }
+
+  .ng-cell {
+    background: var(--ng-0);
+    opacity: 0;
+    scale: 0.6;
+    will-change: transform;
+    transition: translate 0.55s var(--ng-ease), opacity 0.35s ease, scale 0.45s var(--ng-arrive);
+  }
+
+  .ng-cell[data-n='1'] { background: var(--ng-1); }
+  .ng-cell[data-n='2'] { background: var(--ng-2); }
+  .ng-cell[data-n='3'] { background: var(--ng-3); }
+
+  .ng-cell[data-on] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* The threshold: after the eighth slot. It lights when one name has got there */
+  .ng-notch {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    left: 0;
+    width: 1px;
+    background: var(--ss-text-strong);
+    translate: calc(var(--rank) * var(--ng-step) - 2px) 0;
+  }
+
+  .ng-notch b {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    padding-top: 5px;
+    translate: -50% 0;
+    color: var(--ss-text);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+    transition: color 0.4s ease;
+  }
+
+  .ng-notch[data-hit] b {
+    color: var(--ss-text-strong);
+    font-weight: 600;
+  }
+
+  .ng-leader {
+    --ss-accent: var(--ss-text);
+  }
+
+  .ng-leader .ss-connector__line { stroke-width: 1; }
+
+  /* On a phone: one card running off the foot. The names in a row under the
+     title, the ring below them, and the memory panel under the ring, the
+     marked player at the foot of the ring */
+  & .ss-stage[data-layout='compact'] { --ng-cell: 19px; --ng-step: 22.4px; }
+  & .ss-stage[data-layout='compact'] .ng-card { right: var(--gutter); width: auto; min-height: 620px; padding: 18px 16px 0; }
+  & .ss-stage[data-layout='compact'] .ng-body { display: block; margin-top: 14px; }
+  & .ss-stage[data-layout='compact'] .ng-legend { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 6px; margin-top: 0; }
+  & .ss-stage[data-layout='compact'] .ng-key { gap: 5px; font-size: 12.5px; }
+  & .ss-stage[data-layout='compact'] .ng-name { letter-spacing: 0.01em; }
+  & .ss-stage[data-layout='compact'] .ng-count { min-width: 0; margin-left: 2px; }
+  & .ss-stage[data-layout='compact'] .ng-ring { margin: 8px auto 0; }
+  & .ss-stage[data-layout='compact'] .ng-mem { top: 384px; right: 32px; left: 32px; width: auto; background: var(--ss-canvas); box-shadow: none; }
+}
