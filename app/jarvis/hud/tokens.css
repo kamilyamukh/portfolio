@@ -1,0 +1,45 @@
+/* The HUD's design tokens. Everything on the Jarvis screen reads these, so the
+   core, the panels and the shell stay one instrument. Scoped to .jv (set on
+   the page root by app/jarvis/layout.tsx). */
+.jv {
+  /* Field */
+  --jv-bg: #03060a;
+  --jv-bg-2: #071019;
+
+  /* Light. Cyan is the instrument's own; amber means "look here". */
+  --jv-cyan: #6fe3ff;
+  --jv-cyan-dim: #2b93b8;
+  --jv-cyan-faint: rgba(111, 227, 255, 0.14);
+  --jv-amber: #ffb24a;
+  --jv-red: #ff6b5e;
+  --jv-ok: #5ef2b0;
+
+  /* Text */
+  --jv-text: #dff6ff;
+  --jv-text-2: #86b9cc;
+  --jv-text-3: #4d7486;
+
+  /* Lines and surfaces: hairlines and brackets, never filled boxes */
+  --jv-line: rgba(111, 227, 255, 0.34);
+  --jv-line-faint: rgba(111, 227, 255, 0.12);
+  --jv-panel: rgba(111, 227, 255, 0.035);
+  --jv-glow: 0 0 18px rgba(111, 227, 255, 0.35);
+
+  /* Type: Plex Sans for sentences, Plex Mono for labels and figures */
+  --jv-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --jv-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --jv-label: 500 10.5px/1 var(--jv-mono);
+  --jv-label-track: 0.14em;
+
+  /* Motion: one arrival curve, one travel curve */
+  --jv-in: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --jv-travel: cubic-bezier(0.45, 0, 0.1, 1);
+  --jv-t-fast: 180ms;
+  --jv-t: 480ms;
+  --jv-t-slow: 900ms;
+
+  /* Geometry */
+  --jv-core: 400px;
+  --jv-panel-w: 320px;
+  --jv-gap: 20px;
+}

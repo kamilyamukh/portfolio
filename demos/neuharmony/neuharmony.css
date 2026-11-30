@@ -1,0 +1,183 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. */
+.nh {
+  & .ss-stage {
+    /* One white key's width and a black key's; the phone design narrows both */
+    --nh-key: 40px;
+    --nh-sharp: 24px;
+  }
+
+  /* One lesson screen, pinned a gutter from the top and sides and running off
+     the bottom: the step and its melody above, the piano edge to edge below */
+  .nh-screen {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    right: var(--gutter);
+    height: 460px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .nh-plan {
+    display: grid;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+
+  /* The plan's bar sits close under its label, as one item, in the page's
+     shared done green (../look.css), the same as the tick */
+  .nh-plan .ss-meter { margin-top: -6px; }
+
+  .nh-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nh-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+    color: var(--ss-text-strong);
+  }
+
+  .nh-who {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .nh-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .nh-sub { color: var(--ss-text); }
+
+  /* The melody as written: one colored note per beat, set higher as the pitch
+     rises, in two bars. A note is a ring until it has been played. */
+  .nh-melody {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 50px;
+  }
+
+  .nh-note {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    margin-bottom: calc(var(--lift) * 6px);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px var(--hue);
+    transition: background-color 0.16s ease, transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .nh-note[data-played] { background-color: var(--hue); }
+
+  /* The sounding note swells with its key and settles as the key lifts */
+  .nh-note[data-now] {
+    transform: scale(1.16);
+    transition: background-color 0.1s ease, transform 0.12s ease-out;
+  }
+
+  .nh-barline {
+    flex: none;
+    align-self: stretch;
+    width: 1px;
+    background: var(--ss-line);
+  }
+
+  .nh-progress {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nh-value {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The piano: white keys edge to edge under a hairline, so the heaviest
+     marks on the screen are the notes and the keys in play */
+  .nh-piano {
+    position: relative;
+    display: flex;
+    height: 300px;
+    border-top: 1px solid var(--ss-ink-5);
+  }
+
+  .nh-key {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--nh-key);
+    height: 100%;
+    background-color: var(--ss-surface);
+    /* Up is slower than down, as a key is */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* A hairline between neighbors, dark enough to survive at 0.88 on the
+     page; the screen's own edge ends the row */
+  .nh-key + .nh-key { border-left: 1px solid var(--ss-ink-5); }
+
+  /* The last key played keeps a soft tint through the hold and the poster,
+     so the finished frame still shows that something was played */
+  .nh-key[data-last] { background-color: color-mix(in srgb, var(--hue) 12%, #fff); }
+
+  /* Down: the key takes its own color, shaded where it dips under the rail */
+  .nh-key[data-down] {
+    background-color: color-mix(in srgb, var(--hue) 20%, #fff);
+    box-shadow: inset 0 10px 10px -8px rgba(0, 0, 0, 0.22);
+    transition-duration: 0.08s;
+  }
+
+  /* The color sticker on each white key, below the black keys */
+  .nh-dot {
+    position: absolute;
+    top: 138px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background: var(--hue);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .nh-key[data-down] .nh-dot {
+    transform: translateY(3px);
+    transition: transform 0.08s ease-out;
+  }
+
+  .nh-sharp {
+    position: absolute;
+    top: 0;
+    left: calc((var(--i) + 1) * var(--nh-key) - var(--nh-sharp) / 2);
+    width: var(--nh-sharp);
+    height: 118px;
+    border-radius: 0 0 5px 5px;
+    background: #26262a;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  /* On a phone: one octave and a bit, the same stack at the column's width.
+     Eight 41px keys are 2px wider than the stack; the last one gives them up. */
+  & .ss-stage[data-layout='compact'] {
+    --nh-key: 41px;
+    --nh-sharp: 24px;
+  }
+
+  & .ss-stage[data-layout='compact'] .nh-plan { padding: 16px; }
+  & .ss-stage[data-layout='compact'] .nh-melody { height: 44px; }
+  & .ss-stage[data-layout='compact'] .nh-note { width: 26px; height: 26px; }
+}

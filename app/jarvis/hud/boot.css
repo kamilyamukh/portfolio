@@ -1,0 +1,124 @@
+/* Start-up layer. Total run 2.5 s: lines 0.3-1.9 s, frame 0-0.7 s, ring 0.7-1.8 s,
+   clear 2.1-2.5 s. Mirror of BOOT_MS in boot.tsx. */
+.jv .jv-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--jv-bg);
+  animation: jv-boot-clear 400ms var(--jv-in) 2100ms forwards;
+  cursor: default;
+}
+@keyframes jv-boot-clear {
+  to { opacity: 0; }
+}
+
+/* Frame: four brackets that draw out from their corners */
+.jv .jv-boot-br {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+}
+.jv .jv-boot-br::before,
+.jv .jv-boot-br::after {
+  content: '';
+  position: absolute;
+  background: var(--jv-line);
+  animation: jv-boot-grow 700ms var(--jv-in) both;
+}
+.jv .jv-boot-br::before { height: 1px; left: 0; right: 0; transform-origin: left; }
+.jv .jv-boot-br::after { width: 1px; top: 0; bottom: 0; transform-origin: top; }
+.jv .jv-boot-br.is-tl { top: 36px; left: 36px; }
+.jv .jv-boot-br.is-tr { top: 36px; right: 36px; transform: scaleX(-1); }
+.jv .jv-boot-br.is-bl { bottom: 36px; left: 36px; transform: scaleY(-1); }
+.jv .jv-boot-br.is-br { bottom: 36px; right: 36px; transform: scale(-1); }
+.jv .jv-boot-br.is-tl::before,
+.jv .jv-boot-br.is-tr::before { top: 0; }
+.jv .jv-boot-br.is-bl::before,
+.jv .jv-boot-br.is-br::before { top: 0; }
+@keyframes jv-boot-grow {
+  from { transform: scale(0); }
+}
+
+/* Two rules reach in from the sides toward the ring */
+.jv .jv-boot-rule {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  width: calc(50% - var(--jv-core) / 2 - 100px);
+  background: linear-gradient(to right, transparent, var(--jv-line-faint));
+  animation: jv-boot-grow 900ms var(--jv-in) 500ms both;
+}
+.jv .jv-boot-rule.is-l { left: 36px; transform-origin: left; }
+.jv .jv-boot-rule.is-r { right: 36px; transform-origin: right; transform: scaleX(-1); }
+
+/* The ring closes where the core will be */
+.jv .jv-boot-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--jv-core);
+  height: var(--jv-core);
+  transform: translate(-50%, -50%);
+  fill: none;
+  overflow: visible;
+}
+.jv .jv-boot-arc {
+  stroke: var(--jv-cyan);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 200px 200px;
+  filter: drop-shadow(0 0 4px rgba(111, 227, 255, 0.45));
+  animation: jv-boot-close 1100ms var(--jv-travel) 700ms forwards;
+}
+.jv .jv-boot-inner {
+  stroke: var(--jv-line-faint);
+  stroke-width: 1;
+  opacity: 0;
+  animation: jv-boot-fade 600ms var(--jv-in) 1500ms forwards;
+}
+.jv .jv-boot-tick {
+  stroke: var(--jv-line);
+  stroke-width: 1;
+  opacity: 0;
+  animation: jv-boot-fade 400ms var(--jv-in) 1700ms forwards;
+}
+@keyframes jv-boot-close { to { stroke-dashoffset: 0; } }
+@keyframes jv-boot-fade { to { opacity: 1; } }
+
+/* System lines, bottom-left inside the frame */
+.jv .jv-boot-log {
+  position: absolute;
+  left: 36px;
+  bottom: 108px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 220px;
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  text-transform: uppercase;
+  color: var(--jv-text-3);
+}
+.jv .jv-boot-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  opacity: 0;
+  animation: jv-boot-fade 1ms linear forwards;
+}
+.jv .jv-boot-log b {
+  font-weight: 500;
+  color: var(--jv-ok);
+  opacity: 0;
+  animation: jv-boot-fade 1ms linear forwards;
+}
+.jv .jv-boot-log b.is-standby { color: var(--jv-amber); }
+.jv .jv-boot-log b.is-live { color: var(--jv-cyan); }
+
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-boot { display: none; }
+}

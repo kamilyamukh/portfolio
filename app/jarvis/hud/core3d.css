@@ -1,0 +1,15 @@
+.jv .jv-core3d {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  aspect-ratio: 1;
+  /* the drawing buffer is fixed; only the box eases, so nothing resets or flashes */
+  transition:
+    width var(--jv-t-slow) var(--jv-travel),
+    height var(--jv-t-slow) var(--jv-travel);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-core3d {
+    transition: none;
+  }
+}

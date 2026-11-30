@@ -1,0 +1,170 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. A quiet research table: neutral
+   inks only, and the kit's success green as the one status color. */
+.rc {
+  /* One surface, inset a gutter at the top and sides, running off the bottom
+     just under its last row: the stage cuts only the card's empty foot */
+  .rc-card {
+    position: absolute;
+    top: var(--gutter);
+    right: var(--gutter);
+    left: var(--gutter);
+    min-height: 460px;
+    padding: 22px 24px 0;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .rc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .rc-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .rc-sub {
+    margin-top: 2px;
+    color: var(--ss-text);
+    line-height: 1.3;
+  }
+
+  /* The count and its unit are a pair held apart by a fixed gap */
+  .rc-stat {
+    flex: none;
+    text-align: right;
+  }
+
+  .rc-tally {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One template for every row, fixed tracks for the figures and the mark */
+  .rc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px 84px 84px 16px;
+    align-items: center;
+    gap: 16px;
+    height: 34px;
+    border-top: 1px solid var(--ss-line-faint);
+    font-size: 13px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .rc-row--head {
+    height: 30px;
+    border-top: 0;
+    border-bottom: 1px solid var(--ss-line);
+    color: var(--ss-text);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* The list's viewport. The row above the ones in view is pulled up under
+     the header, which cuts it as a scrolled list is cut; a short mask softens
+     the cut. The last row closes the table with its own hairline. */
+  .rc-body {
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 10px);
+  }
+
+  .rc-body .rc-row:first-child { margin-top: -16px; }
+  .rc-body .rc-row:last-child { border-bottom: 1px solid var(--ss-line-faint); }
+
+  .rc-contest {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* The contest's place among the 22, as a table's row index */
+  .rc-no {
+    flex: none;
+    width: 18px;
+    color: var(--ss-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rc-num {
+    justify-items: end;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Context, not the comparison: the rounds sit a tone back */
+  .rc-rounds {
+    color: var(--ss-text);
+  }
+
+  .rc-slot {
+    display: grid;
+    align-items: center;
+  }
+
+  .rc-slot > * {
+    grid-area: 1 / 1;
+  }
+
+  .rc-sk {
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Faint, slow shimmer while a row waits its turn; it stops as it resolves */
+  .rc-sk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    translate: -100% 0;
+    animation: rc-shimmer 1.6s ease-in-out infinite;
+  }
+
+  .rc-real {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .rc-row[data-ready] .rc-sk {
+    opacity: 0;
+  }
+
+  .rc-row[data-ready] .rc-sk::after {
+    animation: none;
+  }
+
+  .rc-row[data-ready] .rc-real {
+    opacity: 1;
+    transition: opacity 0.35s ease 0.08s;
+  }
+
+  /* On a phone: the same table at the column's width, tighter tracks */
+  & .ss-stage[data-layout='compact'] .rc-card { padding: 18px 16px 0; }
+  & .ss-stage[data-layout='compact'] .rc-row { grid-template-columns: minmax(0, 1fr) 56px 56px 16px; gap: 10px; height: 36px; font-size: 12.5px; }
+  & .ss-stage[data-layout='compact'] .rc-row--head { height: 30px; font-size: 12px; }
+  & .ss-stage[data-layout='compact'] .rc-body .rc-row:first-child { margin-top: -18px; }
+  & .ss-stage[data-layout='compact'] .rc-no,
+  & .ss-stage[data-layout='compact'] .rc-rounds { display: none; }
+}
+
+@keyframes rc-shimmer {
+  to { translate: 100% 0; }
+}

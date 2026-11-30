@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #171717;
+  --color-muted: #767672;
+  --color-rule: #ebebe8;
+}
+
+html {
+  background: #fdfdfc;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 23px;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #171717;
+  color: #fff;
+}
+
+
+/* Logos: always gray, never color. */
+.logo {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* Retro mode (Konami code): the old site's look. Figures keep their own. */
+html[data-retro] {
+  --color-ink: #ededed;
+  --color-muted: #8a8a8a;
+  --color-rule: #1f1f1f;
+  background: #000;
+}
+
+html[data-retro] body {
+  font-family: var(--font-retro), "Courier New", monospace;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+html[data-retro] a {
+  text-decoration-color: #d99a4e;
+}
+
+html[data-retro] a:hover,
+html[data-retro] button:hover {
+  color: #d99a4e;
+}
+
+html[data-retro] h1 {
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+html[data-retro] .font-medium {
+  font-weight: 400;
+  color: #d99a4e;
+}
+
+html[data-retro] .logo {
+  filter: grayscale(1) invert(1);
+  opacity: 0.6;
+}
+
+html[data-retro] ::selection {
+  background: #d99a4e;
+  color: #000;
+}
+
+/* A small extra: text selected in each section takes one of the note colors. */
+#now ::selection { background: #00a2c7; color: #fff; }
+#built ::selection { background: #30a46c; color: #fff; }
+#research ::selection { background: #8e4ec6; color: #fff; }
+#also ::selection { background: #f76b15; color: #fff; }
+#hi ::selection { background: #e5484d; color: #fff; }
+
+/* ---- Cues: small signs that something can be clicked ---- */
+
+/* An opening line: its panel grows from nothing to its own height. */
+.row-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.44s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+
+.row-panel[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* The caret after the name blinks like a text cursor waiting for more. */
+.caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+/* The name nudges twice shortly after the page opens. */
+.name-cue {
+  display: inline-block;
+  animation: cue-nudge 0.5s ease-in-out 1.6s 2;
+}
+
+/* The first openable line's mark pulses a few times. */
+.cue-pulse {
+  animation: cue-pulse 1.4s ease-in-out 2.4s 3;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes cue-nudge {
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@keyframes cue-pulse {
+  50% { transform: scale(1.5); color: var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-panel { transition: none; }
+  .caret, .name-cue, .cue-pulse { animation: none; }
+}
+

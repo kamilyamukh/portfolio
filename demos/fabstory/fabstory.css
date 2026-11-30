@@ -1,0 +1,252 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. */
+.fs {
+  & .ss-stage {
+    /* FabStory's own look: near-black ink and one cool blue for what the
+       analysis lays over the face. The done green is the page's shared one. */
+    --ss-accent: #0a0a0a;
+    --ss-accent-2: #0a0a0a;
+    --ss-accent-soft: rgba(10, 10, 10, 0.06);
+    --fs-blue: #2f6fed;
+    --fs-ease: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+
+  .fs-strong { font-weight: 600; }
+  .fs-muted { color: var(--ss-text); }
+
+  /* The scan card is pinned at the top and runs off the bottom */
+  .fs-scan {
+    position: absolute;
+    top: var(--gutter);
+    left: 40px;
+    width: 368px;
+    height: 470px;
+    padding: 22px 22px 0;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+    overflow: hidden;
+  }
+
+  .fs-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .fs-head > :last-child { margin-left: auto; }
+
+  .fs-mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+    color: var(--ss-text-strong);
+  }
+
+  /* 200 x 264 units drawn at 248 px wide, filling the visible card */
+  .fs-face {
+    position: absolute;
+    left: 60px;
+    top: 46px;
+    width: 248px;
+    aspect-ratio: 200 / 264;
+    overflow: hidden;
+  }
+
+  .fs-face svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  .fs-jaw { fill: none; stroke: #8a919c; stroke-width: 0.9; stroke-linejoin: round; }
+
+  .fs-mesh line {
+    stroke: #d3d7dd;
+    stroke-width: 0.6;
+    opacity: 0;
+    transition: opacity 0.35s ease var(--d);
+  }
+
+  .fs-feat path {
+    fill: none;
+    stroke: #6b7380;
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.4s ease var(--d);
+  }
+
+  .fs-pts circle {
+    fill: #1d222c;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.3);
+    transition: opacity 0.3s ease var(--d), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) var(--d);
+  }
+
+  .fs-pts circle[data-on],
+  .fs-scan[data-scan] .fs-pts circle { opacity: 1; transform: scale(1); }
+  .fs-scan[data-scan] .fs-mesh line,
+  .fs-scan[data-scan] .fs-feat path { opacity: 1; }
+
+  /* The scan line: its foot is the line and a soft wash trails above it */
+  .fs-sweep {
+    position: absolute;
+    inset: 0;
+    border-bottom: 1.5px solid var(--fs-blue);
+    background: linear-gradient(to bottom, rgba(47, 111, 237, 0) 82%, rgba(47, 111, 237, 0.12));
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fs-scan[data-scan] .fs-sweep {
+    transform: translateY(0);
+    opacity: 0;
+    transition: transform 2.4s linear;
+    animation: fs-sweep-fade 2.7s linear;
+  }
+
+  /* Drawn at full length and revealed by its dash, so nothing resizes */
+  .fs-axis,
+  .fs-third {
+    stroke: var(--fs-blue);
+    stroke-width: 0.9;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 0.9s var(--fs-ease), opacity 0.2s ease 0.9s;
+  }
+
+  .fs-axis[data-in],
+  .fs-third[data-in] { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.9s var(--fs-ease), opacity 0.1s ease; }
+  .fs-third { transition-delay: calc(var(--i) * 320ms); }
+  .fs-third[data-in] { transition-delay: calc(var(--i) * 320ms), calc(var(--i) * 320ms); }
+
+  /* The readout */
+  .fs-read {
+    position: absolute;
+    top: var(--gutter);
+    left: 448px;
+    display: grid;
+    align-content: start;
+    gap: 22px;
+    width: 192px;
+    height: 340px; /* its content plus the card padding; the stage's gutter is then 40px below it */
+    padding: 22px;
+    border-radius: 12px;
+    background: var(--ss-raised);
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  .fs-block { display: grid; gap: 4px; }
+
+  .fs-total {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The finished still sits under the rolling count and gives way to it, so the swap is a crossfade */
+  .fs-total { display: grid; }
+  .fs-total > * { grid-area: 1 / 1; }
+  .fs-total__still { transition: opacity 0.2s ease; }
+  .fs-total__still[data-off] { opacity: 0; }
+  .fs-total__live { opacity: 0; transition: opacity 0.2s ease; }
+  .fs-total__live[data-on] { opacity: 1; }
+
+  .fs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    border-top: 1px solid var(--ss-line-faint);
+    border-bottom: 1px solid var(--ss-line-faint);
+  }
+
+  .fs-bars { display: grid; gap: 10px; padding-top: 6px; }
+  .fs-bar-row { display: grid; gap: 4px; }
+  .fs-bar-label { font-size: 11.5px; color: var(--ss-text); }
+
+  .fs-bar {
+    position: relative;
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--ss-line-faint);
+    overflow: hidden;
+  }
+
+  .fs-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: var(--w);
+    border-radius: 2px;
+    background: #a9c2f5;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--fs-ease) calc(var(--i) * 320ms);
+  }
+
+  .fs-bar[data-in]::after { transform: scaleX(1); }
+
+  .fs-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 20px;
+  }
+
+  .fs-status__cell { display: grid; }
+  .fs-status__cell > * { grid-area: 1 / 1; align-self: center; }
+
+  .fs-status__label {
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(4px);
+    will-change: transform;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .fs-status__label[data-on] {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease 0.12s, transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.12s;
+  }
+
+  .fs-status__ph { transition: opacity 0.2s ease; }
+  .fs-status__ph[data-off] { opacity: 0; }
+
+  /* Phone: one card, the face above and the readout under a hairline */
+  & .ss-stage[data-layout='compact'] .fs-scan { left: 16px; top: 16px; width: 326px; height: 584px; padding: 18px 18px 0; }
+  & .ss-stage[data-layout='compact'] .fs-face { left: 53px; top: 54px; width: 220px; }
+  & .ss-stage[data-layout='compact'] .fs-read {
+    left: 16px;
+    top: 396px;
+    width: 326px;
+    height: auto;
+    padding: 18px 18px 0;
+    background: none;
+    box-shadow: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 22px;
+  }
+  & .ss-stage[data-layout='compact'] .fs-bars { grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 0; }
+  & .ss-stage[data-layout='compact'] .fs-block--props { gap: 0; }
+  & .ss-stage[data-layout='compact'] .fs-row { align-self: end; }
+  & .ss-stage[data-layout='compact'] .fs-block--props { grid-column: 1 / -1; }
+  & .ss-stage[data-layout='compact'] .fs-status { grid-column: 1 / -1; }
+  & .ss-stage[data-layout='compact'] .fs-read::before { content: ''; position: absolute; left: 18px; right: 18px; top: 0; border-top: 1px solid var(--ss-line-faint); }
+}
+
+@keyframes fs-sweep-fade {
+  0% { opacity: 0; }
+  75% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; }
+}

@@ -1,0 +1,249 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. */
+.bd {
+  & .ss-stage {
+    --ss-accent: #0a0a0a;
+    --ss-accent-2: #0a0a0a;
+    --ss-accent-soft: rgba(10, 10, 10, 0.06);
+  }
+
+  .bd-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .bd-sub { margin-top: 1px; color: var(--ss-text); line-height: 1.3; }
+
+  /* One app surface, a gutter from the top and sides, running off the
+     bottom: the roster on the left, the volunteer list in a pane beside it */
+  .bd-app {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 600px;
+    height: 460px;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .bd-week {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 400px;
+    padding: 20px 20px 0;
+  }
+
+  .bd-head { display: flex; align-items: center; gap: 10px; }
+
+  .bd-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+    color: var(--ss-text-strong);
+  }
+
+  .bd-titles { flex: 1; min-width: 0; }
+
+  /* The count and its unit are a pair held apart by a fixed gap */
+  .bd-tally {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ss-text);
+  }
+
+  .bd-tally .ss-count {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bd-meter { display: block; margin: 14px 0 8px; }
+
+  /* The week the four sessions sit on: seven days, a dot under each session */
+  .bd-wk {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin: 14px 0 0;
+    padding: 14px 0 14px;
+    border-top: 1px solid var(--ss-line);
+  }
+  .bd-wk__day { display: grid; justify-items: center; gap: 8px; color: var(--ss-text); font-weight: 500; }
+  .bd-wk__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 0 1.5px var(--ss-line);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+  .bd-wk__dot[data-on] { background: var(--ss-success-text); box-shadow: none; }
+  .bd-wk__dot[data-on][data-open] { background: #c4c4c4; }
+
+  .bd-list { margin: 0 -10px; }
+
+  /* One template for every row, fixed tracks, so the status keeps its edge
+     while the focal row's label changes width */
+  .bd-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 70px 60px;
+    align-items: center;
+    column-gap: 12px;
+    height: 46px;
+    padding: 0 10px;
+    border-radius: 3px;
+    transition: background 0.25s ease;
+  }
+
+  .bd-row[data-over] { background: var(--ss-ink-1, rgba(10, 10, 10, 0.05)); }
+
+  .bd-day { color: var(--ss-text); font-weight: 500; }
+
+  .bd-where { display: grid; gap: 2px; min-width: 0; }
+  .bd-center { font-weight: 600; font-size: 13px; line-height: 1.3; }
+  .bd-time { color: var(--ss-text); line-height: 1.3; }
+
+  .bd-people { position: relative; display: flex; align-items: center; height: 24px; }
+
+  /* The empty seat sits where the third face will be, inside the cut the
+     second face leaves for it. Dana's face scales in over it. */
+  .bd-seat {
+    position: absolute;
+    left: 36px;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--ss-icon-faint, #b4b4b4);
+    box-sizing: border-box;
+    color: var(--ss-icon-faint, #8a8a8a);
+    transition: opacity 0.3s ease;
+  }
+
+  .bd-seat[data-filled] { opacity: 0; }
+
+  .bd-people[data-open] .ss-facepile__face:nth-child(3) { opacity: 0; transform: scale(0.88); }
+  .bd-people .ss-facepile__face:nth-child(3) {
+    will-change: transform;
+    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .bd-status { display: flex; justify-content: flex-start; }
+
+  .bd-badge {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--ss-success-soft);
+    color: var(--ss-success-text);
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    will-change: transform;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  .bd-badge[data-open] { background: var(--ss-ink-2); color: var(--ss-text); }
+
+  /* The volunteer list: beside the roster, running off the bottom */
+  .bd-pool {
+    position: absolute;
+    top: var(--gutter);
+    left: 440px;
+    width: 200px;
+    height: 460px;
+    padding: 20px 20px 0;
+    border-left: 1px solid var(--ss-line);
+    box-sizing: border-box;
+  }
+
+  .bd-pool__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ss-line);
+  }
+
+  .bd-pool__head .bd-sub { margin: 0; font-weight: 500; }
+
+  .bd-vol {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    border-bottom: 1px solid var(--ss-line-faint);
+    transition: opacity 0.35s ease;
+  }
+
+  .bd-vol[data-away] { opacity: 0.45; }
+
+  .bd-vol__av { display: flex; flex: none; }
+
+  .bd-vol__disc {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ss-ink-2);
+  }
+
+  .bd-vol__to {
+    margin-left: auto;
+    color: var(--ss-text);
+    font-size: 11.5px;
+    opacity: 0;
+    transition: opacity 0.4s ease 0.2s;
+  }
+
+  .bd-vol__to[data-on] { opacity: 1; }
+
+  /* Carried by the hand: its avatar is under the pointer. It lands on the
+     seat and gives way to the real face there. */
+  .bd-chip {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px 0 4px;
+    border-radius: 16px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-lift, 0 6px 18px rgba(0, 0, 0, 0.14));
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity 0.22s ease 0.05s, padding 0.3s ease, gap 0.3s ease;
+  }
+
+  /* Over the roster the carried volunteer shrinks to its avatar, so it lands
+     on the empty seat and covers nothing beside it. */
+  .bd-chip__name { display: grid; grid-template-columns: 1fr; transition: grid-template-columns 0.3s ease, opacity 0.2s ease; }
+  .bd-chip__name > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .bd-chip[data-over] { padding-right: 4px; gap: 0; }
+  .bd-chip[data-over] .bd-chip__name { grid-template-columns: 0fr; opacity: 0; }
+
+  .bd-chip[data-on] { opacity: 1; transition: opacity 0.12s ease, padding 0.3s ease, gap 0.3s ease; }
+
+  .bd-rest { position: absolute; left: 704px; top: 230px; }
+
+  /* A phone: the volunteers sit under the roster, and the volunteer rises
+     to it. Type stays at design size. */
+  & .ss-stage[data-layout='compact'] .bd-app { left: 16px; top: 16px; width: 326px; height: 640px; }
+  & .ss-stage[data-layout='compact'] .bd-week { left: 16px; top: 16px; width: 326px; }
+  & .ss-stage[data-layout='compact'] .bd-pool { left: 16px; top: 356px; width: 326px; height: 300px; border-left: 0; border-top: 1px solid var(--ss-line); padding-top: 14px; }
+  & .ss-stage[data-layout='compact'] .bd-wk { padding-bottom: 4px; }
+  & .ss-stage[data-layout='compact'] .bd-row { grid-template-columns: 30px minmax(0, 1fr) 70px 60px; }
+  & .ss-stage[data-layout='compact'] .bd-rest { left: 386px; top: 300px; }
+}

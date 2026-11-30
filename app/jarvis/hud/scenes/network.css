@@ -1,0 +1,24 @@
+.jv .jv-net {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.jv .jv-net-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  font-family: var(--jv-mono);
+  filter: drop-shadow(0 0 5px rgba(111, 227, 255, 0.25));
+}
+.jv .jv-net-quiet {
+  display: grid;
+  place-items: center;
+}
+.jv .jv-net-quiet span {
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  color: var(--jv-text-3);
+  text-transform: uppercase;
+}

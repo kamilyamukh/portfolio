@@ -1,0 +1,184 @@
+/* All rules belong to this demo, including its phone design. The ground,
+   corner and gutter come from ../look.css. Neutral inks only; the page's
+   "done" green marks a tagged verb. */
+.ds {
+  & .ss-stage {
+    --ds-ease: cubic-bezier(0.45, 0, 0.1, 1);
+    /* Transcripts are code-like text: the one place for a monospace face. Each
+       stack has Cyrillic with the Kazakh letters (ү, ұ, ө, ә, қ, ғ, ң, һ, і);
+       any glyph a face lacks falls through to the next. */
+    --ds-mono: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace;
+  }
+
+  /* One surface, inset a gutter at the top and left, running off the bottom */
+  .ds-card {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: 420px;
+    height: 480px;
+    padding: 22px 24px 0;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+    overflow: hidden;
+  }
+
+  .ds-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ss-line);
+  }
+
+  .ds-title { font-weight: 600; }
+
+  .ds-block { border-bottom: 1px solid var(--ss-line-faint); }
+  .ds-block:last-child { border-bottom: 0; }
+
+  .ds-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+  }
+
+  .ds-who,
+  .ds-said {
+    font-family: var(--ds-mono);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .ds-who {
+    flex: none;
+    width: 44px;
+    color: var(--ss-text-faint);
+  }
+
+  /* The verb found: a soft ink wash that sweeps in from the left, with the
+     underline the corpus tools use, held at the word's own width */
+  .ds-verb {
+    position: relative;
+    margin: 0 -3px;
+    padding: 2px 3px;
+    border-radius: 4px;
+    box-shadow: inset 0 -1.5px 0 transparent;
+    transition: box-shadow 0.5s ease 0.3s;
+  }
+
+  .ds-verb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--ss-ink-2);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s var(--ds-ease);
+  }
+
+  .ds-verb[data-found] {
+    box-shadow: inset 0 -1.5px 0 var(--ss-text-strong);
+  }
+
+  .ds-verb[data-found]::before { clip-path: inset(0); }
+
+  /* Under the line, in the column the utterance starts in */
+  .ds-gloss {
+    display: grid;
+    gap: 2px;
+    padding: 0 0 12px 56px;
+  }
+
+  .ds-morph {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 24px;
+  }
+
+  /* The gloss forms are set in the stage's sans face: its U+002D is a short
+     hyphen, where the monospace face draws a wide dash */
+  .ds-parts { font-size: 13px; white-space: nowrap; color: var(--ss-text-strong); font-family: var(--ss-font); }
+
+  .ds-sense { color: var(--ss-text); line-height: 18px; white-space: nowrap; }
+  .ds-meaning { color: var(--ss-text-faint); }
+
+  .ds-tag {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--ss-success-soft);
+    color: var(--ss-success-text);
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    will-change: transform;
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .ds-tag[data-on] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.45s;
+  }
+
+  .ds-filler .ds-line { gap: 16px; }
+  .ds-filler .ds-line > :first-child { margin-right: 8px; }
+
+  /* The draft beside the transcript: a small card, clear of the transcript's
+     text, straddling only the edge padding */
+  .ds-rule {
+    position: absolute;
+    top: 150px;
+    left: 452px;
+    display: grid;
+    width: 188px;
+    padding: 14px 18px 4px;
+    border-radius: 12px;
+    background: var(--ss-raised);
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  .ds-rule__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+  }
+
+  .ds-status {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--ss-ink-2);
+    color: var(--ss-text);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .ds-rule__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 32px;
+    border-top: 1px solid var(--ss-line-faint);
+    font-size: 12px;
+  }
+
+  .ds-rule__label { color: var(--ss-text-faint); }
+  .ds-rule__value { color: var(--ss-text-strong); font-weight: 500; }
+
+  /* Phone: the draft sits on the transcript's empty foot, inset the same 16px.
+     The gloss starts under the label and may wrap: 358 is narrow. */
+  & .ss-stage[data-layout='compact'] .ds-card { width: 326px; height: 480px; }
+  & .ss-stage[data-layout='compact'] .ds-filler:nth-child(n + 5) { display: none; }
+  & .ss-stage[data-layout='compact'] .ds-block:nth-child(3) { border-bottom: 0; }
+  & .ss-stage[data-layout='compact'] .ds-gloss { padding-left: 0; }
+  & .ss-stage[data-layout='compact'] .ds-sense { white-space: normal; }
+  & .ss-stage[data-layout='compact'] .ds-rule { top: 330px; left: 32px; width: 294px; }
+  & .ss-stage[data-layout='compact'] .ds-rule__row:nth-child(n + 4) { display: none; }
+}

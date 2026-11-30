@@ -1,0 +1,33 @@
+.jv .jv-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 7vh;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 48px));
+  margin: 0;
+  text-align: center;
+  font: 300 23px/1.45 var(--jv-sans);
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.jv .jv-cap-in {
+  display: block;
+  animation: jv-cap-in 260ms var(--jv-in) backwards;
+}
+.jv .jv-cap-w {
+  transition: color var(--jv-t-fast) var(--jv-in), text-shadow var(--jv-t-fast) var(--jv-in);
+}
+.jv .jv-cap-w[data-s='done'] { color: var(--jv-text); }
+.jv .jv-cap-w[data-s='next'] { color: var(--jv-text-3); }
+.jv .jv-cap-w[data-s='now'] {
+  color: #fff;
+  text-shadow: 0 0 16px rgba(111, 227, 255, 0.55);
+}
+@keyframes jv-cap-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-cap-in { animation: none; }
+  .jv .jv-cap-w { transition: none; }
+}

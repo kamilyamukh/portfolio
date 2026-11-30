@@ -1,0 +1,196 @@
+.jv .jv-day {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.jv .jv-day-svg {
+  width: 600px;
+  height: 600px;
+  overflow: visible;
+  font-family: var(--jv-mono);
+  filter: drop-shadow(0 0 4px rgba(111, 227, 255, 0.22));
+}
+.jv .jv-day-track {
+  fill: none;
+  stroke: var(--jv-cyan);
+  stroke-opacity: 0.16;
+  stroke-width: 0.8;
+  stroke-dasharray: 1 4;
+  animation: jv-day-fade 1s 0.3s var(--jv-in) both;
+}
+.jv .jv-day-dial {
+  fill: none;
+  stroke: var(--jv-cyan);
+  stroke-opacity: 0.28;
+  stroke-width: 0.9;
+}
+.jv .jv-day-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: jv-day-draw 1.3s var(--jv-travel) forwards;
+}
+.jv .jv-day-track.jv-day-draw {
+  animation-delay: 0.15s;
+}
+.jv .jv-day-done {
+  fill: none;
+  stroke: var(--jv-cyan);
+  stroke-opacity: 0.85;
+  stroke-width: 1.4;
+  animation: jv-day-fade 0.8s 1s var(--jv-in) both;
+}
+.jv .jv-day-tk {
+  stroke: var(--jv-cyan);
+  stroke-opacity: 0.4;
+  stroke-width: 0.7;
+  animation: jv-day-fade 0.5s calc(var(--i) * 9ms) var(--jv-in) both;
+}
+.jv .jv-day-tk1 {
+  stroke-opacity: 0.6;
+  stroke-width: 0.9;
+}
+.jv .jv-day-tk3 {
+  stroke-opacity: 0.95;
+  stroke-width: 1.1;
+}
+.jv .jv-day-num {
+  fill: var(--jv-text-2);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  animation: jv-day-fade 0.5s calc(var(--i) * 9ms + 120ms) var(--jv-in) both;
+}
+.jv .jv-day-due {
+  stroke: var(--jv-amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: jv-day-land 0.5s calc(1.1s + var(--i) * 80ms) var(--jv-in) both;
+}
+.jv .jv-day-mk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jv-day-land 0.6s calc(0.9s + var(--i) * 140ms) var(--jv-in) both;
+}
+.jv .jv-day-mk-on {
+  fill: var(--jv-cyan);
+  stroke: var(--jv-text);
+  stroke-width: 0.8;
+}
+.jv .jv-day-mk-off {
+  fill: var(--jv-bg);
+  stroke: var(--jv-amber);
+  stroke-width: 1.4;
+}
+.jv .jv-day-mk-next {
+  fill-opacity: 0.55;
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+}
+.jv .jv-day-mk-next.jv-day-mk-on {
+  fill: var(--jv-cyan-dim);
+  stroke: var(--jv-cyan-dim);
+}
+.jv .jv-day-mk-next.jv-day-mk-off {
+  fill: var(--jv-bg);
+}
+.jv .jv-day-mk-past {
+  opacity: 0.45;
+}
+.jv .jv-day-lead {
+  stroke: var(--jv-cyan);
+  stroke-opacity: 0.28;
+  stroke-width: 0.6;
+  animation: jv-day-fade 0.5s calc(1s + var(--i) * 140ms) var(--jv-in) both;
+}
+.jv .jv-day-nm {
+  animation: jv-day-fade 0.6s calc(1.1s + var(--i) * 140ms) var(--jv-in) both;
+}
+.jv .jv-day-name {
+  fill: var(--jv-text);
+  font-size: 9.5px;
+  letter-spacing: 0;
+}
+.jv .jv-day-name-warn {
+  fill: var(--jv-amber);
+}
+.jv .jv-day-name-next {
+  fill: var(--jv-text-3);
+}
+.jv .jv-day-hand {
+  transition: transform 1s linear;
+  animation: jv-day-fade 0.6s 1.2s var(--jv-in) both;
+}
+.jv .jv-day-hand line {
+  stroke: var(--jv-text);
+  stroke-width: 1;
+  stroke-opacity: 0.9;
+}
+.jv .jv-day-hand circle {
+  fill: var(--jv-text);
+}
+.jv .jv-day-hand path {
+  fill: var(--jv-text);
+}
+.jv .jv-day-now {
+  fill: var(--jv-text);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+.jv .jv-day-clock {
+  animation: jv-day-fade 0.7s calc(0.6s + var(--i) * 120ms) var(--jv-in) both;
+}
+.jv .jv-day-cl-label {
+  fill: var(--jv-text-3);
+  font-size: 9px;
+  letter-spacing: var(--jv-label-track);
+}
+.jv .jv-day-cl-time {
+  fill: var(--jv-text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.jv .jv-day-cl-sub {
+  fill: var(--jv-text-3);
+  font-size: 8.5px;
+  letter-spacing: var(--jv-label-track);
+  opacity: 0.8;
+}
+.jv .jv-day-quiet {
+  fill: var(--jv-text-3);
+  font-size: 10.5px;
+  letter-spacing: var(--jv-label-track);
+  text-transform: uppercase;
+}
+
+@keyframes jv-day-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes jv-day-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes jv-day-land {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-day-svg * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .jv .jv-day-draw {
+    stroke-dashoffset: 0;
+  }
+}

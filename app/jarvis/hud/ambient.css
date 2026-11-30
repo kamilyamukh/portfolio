@@ -1,0 +1,132 @@
+/* Idle telemetry: four small blocks on the edges, very low contrast. Widths stay
+   under 208 px so nothing reaches the central 700 px or the caption area. */
+.jv .jv-amb {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms linear; /* out */
+  font-variant-numeric: tabular-nums;
+}
+.jv .jv-amb.is-on {
+  opacity: 1;
+  transition: opacity 1000ms var(--jv-in); /* in */
+}
+
+.jv .jv-amb-block {
+  position: absolute;
+  width: 200px;
+  font-family: var(--jv-mono);
+  color: var(--jv-text-3);
+}
+.jv .jv-amb-tl { top: 132px; left: 36px; }
+.jv .jv-amb-tr { top: 100px; right: 36px; }
+.jv .jv-amb-bl { bottom: 44px; left: 36px; }
+.jv .jv-amb-br { bottom: 44px; right: 36px; text-align: right; }
+
+.jv .jv-amb-head,
+.jv .jv-amb-row,
+.jv .jv-amb-sub {
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  text-transform: uppercase;
+}
+.jv .jv-amb-head {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--jv-line-faint);
+  opacity: 0.8;
+}
+.jv .jv-amb-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+}
+.jv .jv-amb-row .jv-amb-fig {
+  color: var(--jv-text-2);
+  opacity: 0.75;
+}
+.jv .jv-amb-clock { display: grid; grid-template-columns: 1fr auto 44px; }
+.jv .jv-amb-clock em { font-style: normal; text-align: right; opacity: 0.7; letter-spacing: 0.06em; }
+
+.jv .jv-amb-count {
+  font: 300 22px/1 var(--jv-mono);
+  letter-spacing: 0.06em;
+  color: var(--jv-text-2);
+  opacity: 0.8;
+}
+.jv .jv-amb-sub { margin-top: 8px; color: var(--jv-text-3); }
+
+/* Figures glow once when they change, never otherwise */
+.jv .jv-amb-fig.is-tick { animation: jv-amb-tick 900ms var(--jv-in); }
+.jv .jv-amb-fig.is-warn { color: var(--jv-amber); opacity: 0.6; }
+@keyframes jv-amb-tick {
+  from { color: var(--jv-cyan); opacity: 1; text-shadow: 0 0 8px rgba(111, 227, 255, 0.5); }
+}
+
+/* Sparkline: draws once */
+.jv .jv-amb-bl svg { display: block; margin-top: 6px; overflow: visible; }
+.jv .jv-amb-base { stroke: var(--jv-line-faint); stroke-width: 1; }
+.jv .jv-amb-line {
+  fill: none;
+  stroke: var(--jv-cyan-dim);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.8;
+}
+.jv .jv-amb-dot { fill: var(--jv-cyan); opacity: 0; }
+.jv .jv-amb-bl.is-seen .jv-amb-line { animation: jv-amb-draw 1800ms var(--jv-travel) 300ms forwards; }
+.jv .jv-amb-bl.is-seen .jv-amb-dot { animation: jv-amb-dot 600ms var(--jv-in) 2000ms forwards; }
+@keyframes jv-amb-draw { to { stroke-dashoffset: 0; } }
+@keyframes jv-amb-dot { to { opacity: 0.8; } }
+
+/* Two slow hairline scans, one beside each upper block */
+.jv .jv-amb-tl::before,
+.jv .jv-amb-tr::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, transparent, var(--jv-line-faint) 12%, var(--jv-line-faint) 88%, transparent);
+}
+.jv .jv-amb-tl::before { left: -14px; }
+.jv .jv-amb-tr::before { right: -14px; }
+.jv .jv-amb-tl::after,
+.jv .jv-amb-tr::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, var(--jv-cyan), transparent);
+  opacity: 0.45;
+  animation: jv-amb-scan 11s linear infinite;
+  animation-play-state: paused;
+}
+.jv .jv-amb-tl::after { left: -14px; }
+.jv .jv-amb-tr::after { right: -14px; animation-duration: 15s; animation-delay: -6s; }
+.jv .jv-amb.is-on .jv-amb-tl::after,
+.jv .jv-amb.is-on .jv-amb-tr::after { animation-play-state: running; }
+@keyframes jv-amb-scan {
+  from { transform: translateY(-36px); }
+  to { transform: translateY(var(--jv-amb-h, 150px)); }
+}
+.jv .jv-amb-tl { --jv-amb-h: 160px; }
+.jv .jv-amb-tr { --jv-amb-h: 130px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-amb,
+  .jv .jv-amb.is-on { transition: none; }
+  .jv .jv-amb-fig.is-tick { animation: none; }
+  .jv .jv-amb-tl::after,
+  .jv .jv-amb-tr::after { display: none; }
+  .jv .jv-amb-line { stroke-dashoffset: 0; animation: none !important; }
+  .jv .jv-amb-dot { opacity: 0.8; animation: none !important; }
+}

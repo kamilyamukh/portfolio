@@ -1,0 +1,318 @@
+/* The page shell. The core sits at the exact center; Panels is a full layer
+   whose leaders aim at that center. Text lives above and below the core. */
+.jv .jv-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--jv-text);
+  font-family: var(--jv-sans);
+  user-select: none;
+}
+.jv .jv-core,
+.jv .jv-corebox {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--jv-core);
+  height: var(--jv-core);
+  transform: translate(-50%, -50%);
+}
+
+/* Clock, top-left */
+.jv .jv-clock {
+  position: absolute;
+  top: 32px;
+  left: 36px;
+  display: grid;
+  gap: 8px;
+  z-index: 3;
+  font-family: var(--jv-mono);
+  font-variant-numeric: tabular-nums;
+}
+.jv .jv-time {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--jv-text);
+}
+.jv .jv-date {
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  text-transform: uppercase;
+  color: var(--jv-text-3);
+}
+
+/* Connect control, top-right */
+.jv .jv-connect {
+  position: absolute;
+  top: 36px;
+  right: 36px;
+  z-index: 3;
+  padding: 0 0 6px;
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  text-transform: uppercase;
+  color: var(--jv-amber);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--jv-t-fast);
+}
+.jv .jv-connect:hover,
+.jv .jv-connect:focus-visible {
+  color: var(--jv-text);
+  outline: none;
+}
+
+/* The question above the core, status line under it */
+.jv .jv-question,
+.jv .jv-line {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  margin: 0;
+  width: min(560px, 90vw);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+.jv .jv-question {
+  bottom: calc(50% + var(--jv-core) / 2 + 8px);
+  max-height: 3em;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--jv-text-2);
+}
+.jv .jv-line {
+  top: calc(50% + var(--jv-core) / 2 + 8px);
+  min-height: 1em;
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  text-transform: uppercase;
+  color: var(--jv-cyan-dim);
+}
+.jv .jv-line.is-error {
+  font: 400 14px/1.5 var(--jv-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--jv-amber);
+}
+.jv .jv-hint {
+  color: var(--jv-text-3);
+  animation: jv-hint var(--jv-t-slow) var(--jv-in) both;
+}
+@keyframes jv-hint {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Typed question: one line, a hairline underneath */
+.jv .jv-input {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--jv-core) / 2 + 44px);
+  z-index: 4;
+  width: min(480px, 80vw);
+  transform: translateX(-50%);
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--jv-line);
+  background: transparent;
+  color: var(--jv-text);
+  font: 300 16px/1.4 var(--jv-sans);
+  text-align: center;
+  user-select: text;
+  outline: none;
+  animation: jv-hint var(--jv-t) var(--jv-in) both;
+}
+.jv .jv-input::placeholder {
+  color: var(--jv-text-3);
+}
+.jv .jv-input:focus {
+  border-bottom-color: var(--jv-cyan);
+}
+
+/* Captions, bottom center */
+.jv .jv-captions {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  z-index: 3;
+  width: min(760px, 90vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-hint,
+  .jv .jv-input {
+    animation: none;
+  }
+}
+
+/* The language spoken into the microphone: two marks, the live one lit */
+.jv .jv-lang {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  font: var(--jv-label);
+  letter-spacing: var(--jv-label-track);
+  color: var(--jv-text-3);
+}
+
+.jv .jv-lang [data-on] {
+  color: var(--jv-cyan);
+}
+
+/* ---------- Version two: start-up, layout modes, scene stage ----------
+   data-mode on .jv-page: normal | scene | aura. The stage box is set by four
+   insets, so it holds from 1280 to 1728 wide. */
+.jv .jv-page {
+  --stage-l: 36px;
+  --stage-t: 92px;
+  --stage-r: 384px;
+  --stage-b: 150px;
+  --dock: 132px;
+  --jv-cw: var(--jv-core); /* the core box; the core inside fills it */
+  --move: 600ms;
+}
+.jv .jv-shell {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--jv-t-slow) var(--jv-in);
+}
+.jv .jv-page[data-boot='check'] .jv-shell,
+.jv .jv-page[data-boot='run'] .jv-shell {
+  opacity: 0;
+}
+
+/* The core glides between the center and its dock */
+.jv .jv-corebox {
+  --jv-core: 100%;
+  width: var(--jv-cw);
+  height: var(--jv-cw);
+  transition:
+    left var(--move) var(--jv-travel),
+    top var(--move) var(--jv-travel),
+    width var(--move) var(--jv-travel),
+    height var(--move) var(--jv-travel);
+}
+.jv .jv-page[data-mode='scene'] {
+  --jv-cw: var(--dock);
+}
+.jv .jv-page[data-mode='scene'] .jv-corebox {
+  left: calc(var(--stage-l) + var(--dock) / 2);
+  top: calc(100% - 20px - var(--dock) / 2);
+}
+
+/* The stage: a scene fills this box and draws nothing outside it */
+.jv .jv-stage {
+  position: absolute;
+  z-index: 1;
+  left: var(--stage-l);
+  top: var(--stage-t);
+  right: var(--stage-r);
+  bottom: var(--stage-b);
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity var(--move) var(--jv-in),
+    transform var(--move) var(--jv-in);
+  pointer-events: none;
+}
+.jv .jv-stage > * {
+  pointer-events: auto;
+}
+.jv .jv-stage.is-on {
+  opacity: 1;
+  transform: none;
+}
+/* The aura (day ring) is a square around the centered core */
+.jv .jv-stage[data-scene='day'] {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  width: 600px;
+  height: 600px;
+  margin: -300px 0 0 -300px;
+}
+
+/* Text re-seats with each mode; a mode-named fade stands in for a move
+   (an auto offset cannot be tweened). */
+.jv .jv-question,
+.jv .jv-line,
+.jv .jv-captions,
+.jv .jv-input {
+  animation: jv-fade-n var(--jv-t) var(--jv-in) both;
+}
+.jv .jv-page[data-mode='scene'] :is(.jv-question, .jv-line, .jv-captions, .jv-input) {
+  animation-name: jv-fade-s;
+}
+.jv .jv-page[data-mode='aura'] :is(.jv-question, .jv-line, .jv-captions, .jv-input) {
+  animation-name: jv-fade-a;
+}
+@keyframes jv-fade-n { from { opacity: 0; } }
+@keyframes jv-fade-s { from { opacity: 0; } }
+@keyframes jv-fade-a { from { opacity: 0; } }
+
+/* Scene mode: question above the stage, status beside the dock, captions in the stage's foot */
+.jv .jv-page[data-mode='scene'] .jv-question {
+  top: 40px;
+  bottom: auto;
+  left: var(--stage-l);
+  right: var(--stage-r);
+  width: auto;
+  transform: none;
+}
+.jv .jv-page[data-mode='scene'] .jv-line {
+  top: auto;
+  bottom: 74px;
+  left: calc(var(--stage-l) + var(--dock) + 16px);
+  width: 220px;
+  transform: none;
+  text-align: left;
+}
+.jv .jv-page[data-mode='scene'] .jv-captions {
+  left: 420px;
+  right: var(--stage-r);
+  bottom: 40px;
+  width: auto;
+  transform: none;
+}
+.jv .jv-page[data-mode='scene'] .jv-input {
+  top: 62px;
+  left: calc((var(--stage-l) + 100% - var(--stage-r)) / 2);
+}
+
+/* Aura mode: the ring takes the band 210-300 px from the center, so text moves outside it */
+.jv .jv-page[data-mode='aura'] .jv-question {
+  bottom: calc(50% + 308px);
+}
+.jv .jv-page[data-mode='aura'] .jv-line {
+  top: calc(50% + 308px);
+}
+.jv .jv-page[data-mode='aura'] .jv-input {
+  top: calc(50% + 336px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-shell,
+  .jv .jv-corebox,
+  .jv .jv-stage,
+  .jv .jv-question,
+  .jv .jv-line,
+  .jv .jv-captions {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Scene mode: the right column owns the top-right corner */
+.jv .jv-page[data-mode='scene'] .jv-connect {
+  top: auto;
+  bottom: 36px;
+}

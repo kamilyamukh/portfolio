@@ -1,0 +1,156 @@
+/* All rules belong to this demo. The ground, corner and gutter come from ../look.css. */
+.pl {
+  /* The journal page: pinned a gutter from the top and left, running off the bottom */
+  .pl-page {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    width: 440px;
+    height: 460px;
+    padding: 26px 28px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .pl-mast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ss-ink-5);
+  }
+
+  .pl-journal {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pl-title {
+    display: grid;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  /* One small figure: the method's colored notes, rising and falling */
+  .pl-fig {
+    display: grid;
+    gap: 8px;
+    width: 200px;
+    margin-block: 6px;
+  }
+
+  .pl-notes {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 54px;
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+  }
+
+  .pl-notes i {
+    width: 12px;
+    height: 12px;
+    margin-bottom: calc(var(--lift) * 3px);
+    border-radius: 50%;
+  }
+
+  .pl-body {
+    display: grid;
+    gap: 9px;
+    margin-top: 6px;
+  }
+
+  /* The study card: the subject. Half of it hangs past the page's right edge,
+     over the page's margin and body filler, clear of the heading bars and note strip */
+  .pl-card {
+    position: absolute;
+    top: 214px;
+    left: 320px;
+    display: grid;
+    gap: 22px;
+    width: 300px;
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  .pl-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pl-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+  }
+
+  .pl-name {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .pl-n {
+    font-size: 20px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pl-people {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Five identical marks: a ring until it is filled, then the same figure in each */
+  .pl-person {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--ss-ink-5);
+    color: var(--ss-text-strong);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .pl-person svg { opacity: 0; transition: opacity 0.3s ease; }
+
+  .pl-person[data-on] {
+    background-color: var(--ss-fill);
+    box-shadow: none;
+  }
+
+  .pl-person[data-on] svg { opacity: 1; }
+
+  /* Phone: the page ends a full gutter above the foot; the card sits over its lower body */
+  & .ss-stage[data-layout='compact'] .pl-page {
+    width: 326px;
+    height: 408px;
+    padding: 22px 20px;
+  }
+
+  & .ss-stage[data-layout='compact'] .pl-body { display: none; }
+
+  & .ss-stage[data-layout='compact'] .pl-card {
+    top: 250px;
+    left: 40px;
+    width: 278px;
+    padding: 20px;
+  }
+}

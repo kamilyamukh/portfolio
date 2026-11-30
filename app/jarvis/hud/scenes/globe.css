@@ -1,0 +1,87 @@
+/* The globe scene: a canvas with HTML labels over it. Fills its parent. */
+.jv .jv-globe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.jv .jv-globe-host {
+  position: absolute;
+  inset: 0;
+}
+.jv .jv-globe-canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.jv .jv-globe-canvas.is-drag {
+  cursor: grabbing;
+}
+.jv .jv-globe-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* A label is anchored at its place: the leader climbs 16px up and out, the text sits on the shelf. */
+.jv .jv-globe-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity var(--jv-t-fast) linear;
+  will-change: transform;
+  --jv-lab: var(--jv-cyan);
+}
+.jv .jv-globe-label.is-focus {
+  --jv-lab: var(--jv-amber);
+}
+.jv .jv-globe-label.is-on {
+  opacity: 1;
+}
+.jv .jv-globe-leader {
+  position: absolute;
+  left: 0;
+  top: -120px;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+.jv .jv-globe-leader path {
+  stroke: var(--jv-lab);
+  stroke-opacity: 0.7;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.jv .jv-globe-text {
+  position: absolute;
+  left: 20px;
+  top: -24px;
+  transform: translateY(calc(-100% - 5px));
+  display: grid;
+  gap: 4px;
+  white-space: nowrap;
+  font-family: var(--jv-mono);
+  text-shadow: 0 0 3px var(--jv-bg), 0 0 6px var(--jv-bg), 0 0 12px var(--jv-bg), 0 0 12px var(--jv-bg);
+}
+.jv .jv-globe-text b {
+  font: 500 10.5px/1 var(--jv-mono);
+  letter-spacing: var(--jv-label-track);
+  color: var(--jv-lab);
+}
+.jv .jv-globe-text span {
+  font: 400 10px/1 var(--jv-mono);
+  letter-spacing: 0.06em;
+  color: var(--jv-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.jv .jv-globe-label.is-focus .jv-globe-text span {
+  color: var(--jv-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv .jv-globe-label {
+    transition: none;
+  }
+}
