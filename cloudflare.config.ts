@@ -17,6 +17,11 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       VINEXT_KV_CACHE: bindings.kv(),
+      // Jarvis: RA Outreach OAuth issuer and MCP endpoint (public URLs). Secrets are set with
+      // `npx wrangler secret put <NAME> --name kmukh`: PERPLEXITY_API_KEY, FISH_API_KEY, FISH_VOICE_ID,
+      // JARVIS_PASSWORD, JARVIS_SECRET.
+      RA_ISSUER: bindings.text("https://ra.kamilya.love"),
+      RA_MCP_URL: bindings.text("https://ra.kamilya.love/mcp"),
     },
   }),
 });
