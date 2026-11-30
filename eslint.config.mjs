@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // vinext and Cloudflare build output.
+    ".cloudflare/**",
+    "dist/**",
+    ".vinext/**",
     // The stageshow kit is vendored source (copied in, not authored here).
     "kit/**",
   ]),
