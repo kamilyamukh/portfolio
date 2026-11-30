@@ -5,8 +5,10 @@ export default defineConfig({
     name: "kmukh",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-11-30",
-    // kmukh.me and www.kmukh.me are attached as Custom Domains once the zone is active.
-    workersDev: true,
+    // The only addresses: kmukh.me and www.kmukh.me (Custom Domains; a zone redirect sends www to the apex).
+    domains: ["kmukh.me", "www.kmukh.me"],
+    workersDev: false,
+    previewUrls: false,
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
