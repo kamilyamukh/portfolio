@@ -31,7 +31,7 @@ export function checkPassword(input: unknown): boolean {
   return timingSafeEqual(digest(input), digest(expected))
 }
 
-// ponytail: per-instance memory, so on a serverless host each instance counts
+// per-instance memory, so on a serverless host each instance counts
 // alone and a restart forgets. Enough to slow a casual guesser; a host
 // firewall rate rule on /jarvis/api/login is the real limit if this matters.
 const WINDOW = 10 * 60 * 1000

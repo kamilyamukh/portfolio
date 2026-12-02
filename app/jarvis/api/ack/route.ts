@@ -2,7 +2,7 @@ import { ACK_LINES, type Lang } from '../../lib/contracts'
 import { fishHeaders, fishUrl, ttsBody } from '../../lib/fish'
 import { requireSession } from '../../lib/session'
 
-// ponytail: per-instance cache; a cold instance synthesizes again (9 short lines at most).
+// per-instance cache; a cold instance synthesizes again (9 short lines at most).
 const cache = new Map<string, ArrayBuffer>()
 
 export async function GET(request: Request) {

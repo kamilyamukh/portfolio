@@ -73,7 +73,7 @@ export async function getRaAccessToken(): Promise<string | null> {
     try {
       ;(await cookies()).set(COOKIE_RA, seal(next, RA_TTL), cookieOptions(RA_TTL))
     } catch {
-      // ponytail: cookies are read-only outside a route handler; the token still works this once
+      // cookies are read-only outside a route handler; the token still works this once
     }
     return next.access
   } catch {
