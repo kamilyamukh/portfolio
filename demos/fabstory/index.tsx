@@ -11,9 +11,7 @@ import './fabstory.css'
 // points (the jaw is already there), a scan line sweeps down it and the rest
 // of the mesh draws in behind the line, then the symmetry axis and three
 // proportion lines are laid over it, each one ticking its row in a readout
-// beside it. Started from the stageshow gold `payout-flow` (a hero card and a
-// card beside it, one pinned and bleeding off the bottom), with the two-card
-// structure of `reko`. Plays once when it scrolls into view and holds.
+// beside it. Plays once when it scrolls into view and holds.
 
 type S = { n: number; live: boolean; scan: boolean; axis: boolean; axisOk: boolean; props: boolean; done: boolean }
 

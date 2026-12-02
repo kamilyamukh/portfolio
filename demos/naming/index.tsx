@@ -11,10 +11,7 @@ import './naming.css'
 // ring recolors round by round until all 24 say ROKA ("Agreed"). One player
 // (marked, on the right) shows its memory of 12 names, grouped by name, with
 // the notch at 8 of 12: when a name fills 8 slots the player says it every
-// time (the paper's threshold). Started from the stageshow golds `subscriptions`
-// (a system story, no cursor, counters rolling), `many-of-one` (one thing
-// repeated, one in focus) and `payout-flow` (slow overlapping arrivals), laid
-// out like `demos/recount` (one surface inset a gutter, running off the foot).
+// time (the paper's threshold).
 // Plays once when it scrolls into view and holds on the payoff.
 //
 // The run is illustrative, not a result: names, pairings and the round it ends

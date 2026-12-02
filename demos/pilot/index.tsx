@@ -12,9 +12,7 @@ import './pilot.css'
 // as bars, one small figure of the colored notes) with the study card in front
 // of its edge. The card reads "Pilot" and "n = 5"; its five participant marks
 // fill one by one, and they are identical on purpose: nothing about any child
-// is drawn. Started from the stageshow golds `static-card` (a card straddling
-// the hero's edge, over its margin) and `tilted-stack` (paper, bars as text),
-// drawn as the page's pinned-top, bottom-bleed layout.
+// is drawn.
 // Plays once when it scrolls into view and holds on the five marks.
 
 type S = { n: number }

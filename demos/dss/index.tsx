@@ -8,9 +8,7 @@ import './dss.css'
 // lines. In each the verb is found and marked, its parts are glossed and it is
 // tagged "Main verb". A small "Rule draft" card stays beside it, as bars:
 // the scoring rules are still being drafted, so no score, point or total is
-// shown anywhere. Started from the stageshow golds `table-edit` (one surface
-// inset at the top and sides, running off the bottom) and `payout-flow` (a
-// smaller card straddling its edge), after the Reko figure on this page.
+// shown anywhere.
 // Plays once when it scrolls into view and holds on the payoff.
 //
 // Both lines are constructed examples, not lines from the Balausa corpus.

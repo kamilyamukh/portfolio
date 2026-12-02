@@ -13,10 +13,6 @@ import './singing.css'
 // rolls to 23 of 24 and the count rolls up to the real total, 6,918 of
 // 2,235,176 caregiver utterances. No cursor: the system does the work.
 //
-// Started from three stageshow golds: `table-edit` for the layout (one
-// surface inset at the top and sides, running off the bottom), `loading` for
-// the rows resolving in place, and `payout-flow` for slow overlapping
-// arrivals; laid out like `demos/recount` and `demos/dss` on this page.
 // Plays once when it scrolls into view and holds on the payoff.
 //
 // Real: 6,918, 2,235,176, 24 corpora, 23 of 24 that mark singing, the four

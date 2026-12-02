@@ -10,9 +10,7 @@ import './neuharmony.css'
 // NeuHarmony in one scene: a step from a child's plan, its melody written as
 // colored notes, over a piano whose keys carry the same colors. The melody
 // plays by itself: each note fills as its key goes down, and the step is
-// ticked when the phrase is done. Started from the stageshow gold
-// `stacked-cards` (a plan over the detail it drives), drawn as one lesson
-// screen pinned at the top and running off the bottom.
+// ticked when the phrase is done.
 // Plays once when it scrolls into view and holds on the payoff.
 
 type S = { played: number; down: number; done: boolean }

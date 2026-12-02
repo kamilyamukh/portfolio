@@ -14,13 +14,9 @@ import './opera.css'
 // appears. No cursor and no answer given: the study has run with nobody yet,
 // so the scale is shown unanswered.
 //
-// Started from the stageshow golds `ai-chat` (typed question, Thinking, the
-// answer streaming in its own height, the thread growing as one) and
-// `hero-demo` / `device-pair` (a quiet two-object frame, one surface inset a
-// gutter at the top and sides and running off the bottom). The clip title,
-// the piece, the "1 not at all" and "7 extremely" anchors and the survey item
+// The clip title, the piece, the "1 not at all" and "7 extremely" anchors and the survey item
 // are from the study's data files; the question and the answer are invented
-// samples (see REHEARSAL.md).
+// samples.
 
 const Q = 'What is he singing about?'
 const A =

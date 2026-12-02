@@ -36,12 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
-# gstack
-.gstack/
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+
+# local tooling files
+/AGENTS.md
+/CLAUDE.md
+/.claude/

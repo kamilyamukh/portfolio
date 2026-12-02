@@ -11,9 +11,7 @@ import './buddys.css'
 // sessions, one per center, each with its volunteers and a status. One
 // session needs one more person; a volunteer is picked up from the list and
 // dropped on its empty seat, the seat fills, the status turns Ready and the
-// count rolls from 3 of 4 to 4 of 4. Started from the stageshow golds
-// `reorder` (a row lifted and carried by the hand) and `calendar` (the
-// drop's result checked a beat later), laid out like `demos/reko`.
+// count rolls from 3 of 4 to 4 of 4.
 // Plays once when it scrolls into view and holds on the payoff.
 
 type S = { lifted: boolean; at: Point; over: boolean; joined: boolean; ready: boolean }

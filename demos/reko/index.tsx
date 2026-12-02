@@ -8,8 +8,7 @@ import './reko.css'
 
 // Reko in one scene: a bank statement with one payment that has no document,
 // the invoice Reko read arrives beside it, a line ties the payment to it and
-// the payment turns Matched, then one click files the e-invoice. Started from
-// the stageshow gold `payout-flow`: same two cards and connector, a new story.
+// the payment turns Matched, then one click files the e-invoice.
 // Plays once when it scrolls into view and holds on the payoff.
 
 type S = { step: number; matched: boolean; filed: boolean }

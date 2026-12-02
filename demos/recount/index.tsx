@@ -9,16 +9,10 @@ import './recount.css'
 // by row, a match mark lands on each a beat after its number, and the count
 // rolls up to 22 of 22. No cursor: the system does the work.
 //
-// Started from two stageshow golds: `table-edit` for the layout (one surface
-// inset at the top and sides, running off the bottom just under its last
-// row) and `loading` for the motion (a placeholder in the same cell as the
-// figure it stands for, so nothing moves when the figure arrives).
-//
 // Every figure is the winner's vote total in the contest's final round, and
-// the number of rounds it took, as certified by the City of Minneapolis
-// (sources in REHEARSAL.md). The recount
-// column repeats it because the claim is that the two matched exactly. The
-// table shows rows 16 to 22 so the last row to resolve is the 22nd contest.
+// the number of rounds it took, as certified by the City of Minneapolis.
+// The recount column repeats it because the claim is that the two matched
+// exactly. The table shows rows 16 to 22 so the last row to resolve is the 22nd contest.
 
 type S = { n: number; checked: number }
 

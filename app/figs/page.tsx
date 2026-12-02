@@ -1,4 +1,4 @@
-// Preview of one figure for filming with stageshow's film.mjs: /figs?name=<demo>. Development only.
+// Preview of one figure for filming: /figs?name=<demo>. Development only.
 import { notFound } from "next/navigation";
 import Dss from "@/demos/dss";
 import Recount from "@/demos/recount";

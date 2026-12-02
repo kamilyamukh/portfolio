@@ -16,15 +16,10 @@ import './switching.css'
 // run and the pill ends on Completed. The next step (a preprint) fades in last.
 // No cursor: the system does the work.
 //
-// Started from two stageshow golds: `recount` (this site's chromeless table
-// card, inset at the top and sides and running off the bottom just under its
-// last row) for the layout, and `dark-hero` for the status that changes on one
-// pill. The result's placeholder shares a cell with its text, as in `loading`.
-//
 // Conditions and their names are the study's (goldstone-switching-prompts:
 // standard, line A "own switches", line B "group flips", control C "rounds
 // played"); each task round is a number guess from 0 to 50, 15 rounds a game.
-// The 60 choices drawn below are invented (REHEARSAL.md).
+// The 60 choices drawn below are invented.
 
 type S = { n: number; k: 0 | 1 | 2 | 3; budget: number; done: boolean }
 
